@@ -1,0 +1,3082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>Earth, Moon &amp; Solar System — Grade 9 Bilingual Astronomy Teaching Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Charter palette tokens */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Astronomical well & celestial diagram tokens */
+      --space-canvas: #0b1325;
+      --space-canvas-alt: #111d36;
+      --space-ink: #f2ece1;
+      --space-muted: #9eb0cc;
+      --sun-core: #f5b841;
+      --sun-ray: #fbd87f;
+      --moon-lit: #e9e4d6;
+      --moon-dark: #25324d;
+      --moon-blood: #b5452e;
+      --earth-ocean: #2e6f9e;
+      --earth-land: #4c8c64;
+      --umbra-fill: #050912;
+      --penumbra-fill: #273754;
+      --tide-water: #4a90c2;
+      --highlight-marker: #d65a47;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* 2. User-requested Times New Roman serif typography + Thai & Mono scaffolds */
+      --font-headline: 'Times New Roman', 'Noto Serif Thai', Times, Georgia, serif;
+      --font-body: 'Times New Roman', 'Noto Serif Thai', Times, Georgia, serif;
+      --font-label: 'JetBrains Mono', 'Noto Serif Thai', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-rule-heavy: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --navy-border: 1px solid var(--primary);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* 3. Shared semantic, scale, spacing & motion tokens */
+      --positive: #2d5a4a;
+      --positive-bg: #e4efe9;
+      --warning: #8a6a35;
+      --warning-bg: #f6ecd9;
+      --error-bg: #fae6e6;
+      --focus: #14213d;
+
+      --display-size: clamp(2.15rem, 1.35rem + 3vw, 3.45rem);
+      --headline-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.2rem);
+      --subhead-size: clamp(1.18rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: 0.78rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.75rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Title Band (Charter Treatment 1 & 2) */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+      border-bottom: var(--brass-rule-heavy);
+    }
+    .title-band-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .kicker-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: color-mix(in srgb, var(--outline) 82%, var(--on-primary));
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-primary);
+      max-width: 24ch;
+    }
+    .title-band .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.48;
+      max-width: 64ch;
+      margin: 0 0 var(--space-lg) 0;
+      color: color-mix(in srgb, var(--on-primary) 84%, var(--primary));
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+    }
+    .toolbar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid color-mix(in srgb, var(--outline) 70%, var(--on-primary));
+      background-color: transparent;
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toolbar-btn:hover {
+      background-color: color-mix(in srgb, var(--outline) 22%, transparent);
+    }
+    .toolbar-btn[aria-pressed="true"] {
+      background-color: var(--outline);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .mastery-pill {
+      margin-left: auto;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid color-mix(in srgb, var(--outline) 65%, transparent);
+      color: var(--on-primary);
+      background-color: color-mix(in srgb, var(--on-primary) 8%, transparent);
+    }
+
+    /* Curriculum Index Strip */
+    .curriculum-nav {
+      background-color: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .curriculum-nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      align-items: center;
+    }
+    .nav-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+    }
+    .curriculum-nav a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .curriculum-nav a:hover {
+      border-bottom-color: var(--outline);
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Lesson Section Architecture */
+    .lesson-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+    .lesson-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .thai-subtitle {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--secondary);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* Asymmetric Narrative + Key Figures Split */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    .prose-col h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+      color: var(--primary);
+    }
+    .prose-col h3:first-child { margin-top: 0; }
+    .prose-col ul {
+      margin: 0 0 var(--space-md) 0;
+      padding-left: 1.35rem;
+      max-width: 65ch;
+    }
+    .prose-col li {
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Figure Cards (Charter Treatment 3 & 4) */
+    .figures-stack {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .figure-delta {
+      font-size: 0.9rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+
+    /* Core Inquiry / Research Questions (RQs) Box */
+    .rq-panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .rq-header {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm) 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .rq-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .rq-item {
+      background-color: var(--background);
+      border: var(--hairline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .rq-question {
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .rq-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      text-transform: uppercase;
+    }
+    .rq-toggle-btn {
+      align-self: flex-start;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--navy-border);
+      color: var(--primary);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .rq-toggle-btn:hover {
+      background-color: var(--primary-container);
+    }
+    .rq-answer {
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+      color: var(--secondary);
+      font-size: 0.98rem;
+      display: none;
+    }
+    .rq-answer.is-open { display: block; }
+
+    /* Teacher Facilitation Note */
+    .teacher-note {
+      background-color: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    body.show-teacher-notes .teacher-note {
+      display: block;
+    }
+    .teacher-note-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      font-weight: 600;
+    }
+
+    /* Interactive Observatory Laboratory Panel */
+    .lab-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-left: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lab-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .lab-head h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--primary);
+    }
+    .lab-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      border: 1px solid var(--outline);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .lab-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .space-well {
+      background-color: var(--space-canvas);
+      color: var(--space-ink);
+      border: var(--navy-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .space-well svg, .space-well canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .lab-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      justify-content: space-between;
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-group label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 32px;
+      cursor: pointer;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: transparent;
+      color: var(--primary);
+      border: var(--navy-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover { background-color: var(--primary-container); }
+    .btn-secondary.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .readout-box {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .readout-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      text-transform: uppercase;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .readout-main {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .readout-sub {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Hotspot Buttons on Lunar Features */
+    .hotspot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    /* Dual Phase View */
+    .dual-space-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      width: 100%;
+    }
+    .sky-inset {
+      background-color: var(--space-canvas-alt);
+      border: 1px solid color-mix(in srgb, var(--space-muted) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      text-align: center;
+    }
+    .sky-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--sun-ray);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Comparison Tables (Charter style) */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+    thead tr {
+      background-color: var(--surface-container-high);
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      color: var(--primary);
+      border-bottom: var(--brass-rule);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums lining-nums;
+      font-family: var(--font-label);
+      font-size: 0.88rem;
+    }
+
+    /* Bilingual Vocabulary Scaffolds */
+    .vocab-section-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0;
+    }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .vocab-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .vocab-en {
+      font-weight: 700;
+      font-size: 1.06rem;
+      color: var(--primary);
+    }
+    .vocab-th {
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--secondary);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .vocab-phonetic {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+    body.hide-bilingual .vocab-th,
+    body.hide-bilingual .vocab-phonetic,
+    body.hide-bilingual .thai-subtitle {
+      display: none;
+    }
+    .vocab-def {
+      margin: var(--space-xs) 0 0 0;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Solar System Sorting Interactive Lab */
+    .sorting-deck {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .object-card {
+      background-color: var(--background);
+      border: var(--navy-border);
+      border-top: var(--brass-rule-heavy);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .object-clue {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.98rem;
+    }
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .cat-btn {
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--navy-border);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .cat-btn:hover { background-color: var(--primary-container); }
+    .cat-btn strong { color: var(--primary); font-size: 0.96rem; }
+    .cat-btn span { font-size: 0.84rem; color: var(--secondary); }
+    .feedback-banner {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.96rem;
+      border: 1px solid transparent;
+    }
+    .feedback-banner.is-correct {
+      background-color: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .feedback-banner.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .feedback-banner.is-neutral {
+      background-color: var(--surface-container);
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+
+    .sorted-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .sorted-chip {
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+    }
+    .sorted-chip.is-done {
+      background-color: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    /* Cumulative Quiz */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-opt-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.96rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover { background-color: var(--primary-container); }
+    .quiz-opt-btn.is-selected-correct {
+      background-color: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.is-selected-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-explain {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+      display: none;
+    }
+    .quiz-explain.is-visible { display: block; }
+
+    /* Footer */
+    .doc-footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      border-top: var(--brass-rule);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 820px) {
+      .editorial-split, .lab-layout, .dual-space-grid, .sorting-deck {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .title-band { padding: var(--space-xl) var(--space-md) var(--space-lg); }
+      .page-grid { padding: var(--space-lg) var(--space-md); gap: var(--space-xl); }
+      .mastery-pill { margin-left: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CHARTER NAVY TITLE BAND -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <p class="kicker-brass">Matthayom 3 (Grade 9) &middot; Bilingual Earth &amp; Space Science &middot; Units 06&ndash;10</p>
+      <h1>The Moon, Eclipses, Tides &amp; Objects in the Solar System</h1>
+      <p class="lede">
+        A sequential guided-inquiry curriculum and interactive teaching guide for Grade 9 Thai bilingual learners. Explore core Research Questions (RQs), dual-language Thai&ndash;English vocabulary scaffolds, and live orbital simulations.
+      </p>
+      <div class="toolbar-row">
+        <button type="button" class="toolbar-btn" id="btn-toggle-teacher" aria-pressed="false" onclick="toggleTeacherNotes()">
+          <i data-lucide="graduation-cap" aria-hidden="true"></i>
+          <span id="label-teacher-btn">Show Teacher Notes</span>
+        </button>
+        <button type="button" class="toolbar-btn" id="btn-toggle-bilingual" aria-pressed="true" onclick="toggleBilingualScaffolds()">
+          <i data-lucide="languages" aria-hidden="true"></i>
+          <span id="label-bilingual-btn">Thai Scaffolds: On</span>
+        </button>
+        <button type="button" class="toolbar-btn" onclick="exportStudyReport()">
+          <i data-lucide="download" aria-hidden="true"></i>
+          <span>Export Mastery CSV</span>
+        </button>
+        <button type="button" class="toolbar-btn" id="btn-reset-all" onclick="resetAllProgress(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>Reset Progress</span>
+        </button>
+        <div class="mastery-pill" id="mastery-summary">
+          Mastery: 0/10 Quiz &middot; 0/12 Sorted
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CURRICULUM NAVIGATION BAR -->
+  <nav class="curriculum-nav" aria-label="Curriculum Units">
+    <div class="curriculum-nav-inner">
+      <span class="nav-label">Curriculum Sequence:</span>
+      <a href="#lesson-6">06 &middot; Moon Motion &amp; Origin</a>
+      <a href="#lesson-7">07 &middot; Moon Phases</a>
+      <a href="#lesson-8">08 &middot; Solar Eclipses</a>
+      <a href="#lesson-9">09 &middot; Lunar Eclipses &amp; Tides</a>
+      <a href="#lesson-10">10 &middot; Solar System Objects</a>
+      <a href="#assessment">Mastery Check</a>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- =====================================================================
+         LESSON 6: THE MOON'S MOTION, PHYSICAL FEATURES, AND FORMATION
+         ===================================================================== -->
+    <section class="lesson-section" id="lesson-6">
+      <div class="section-head">
+        <div class="lesson-kicker">Lesson 06 &middot; Earth&ndash;Moon Dynamics &amp; Planetary Geology</div>
+        <h2>The Moon&rsquo;s Motion, Physical Features, and Formation</h2>
+        <p class="thai-subtitle">บทที่ 6: การเคลื่อนที่ ลักษณะทางกายภาพ และการกำเนิดของดวงจันทร์</p>
+      </div>
+
+      <!-- Core Research Questions -->
+      <div class="rq-panel">
+        <p class="rq-header">
+          <i data-lucide="compass" aria-hidden="true"></i>
+          <span>Core Inquiry &amp; Research Questions (RQs)</span>
+        </p>
+        <div class="rq-list">
+          <div class="rq-item">
+            <span class="rq-tag">RQ 6.1 &middot; Motion Mystery</span>
+            <p class="rq-question">Why do observers on Earth always see the exact same side of the Moon, even though the Moon is spinning?</p>
+            <button type="button" class="rq-toggle-btn" onclick="toggleRqAnswer('rq-6-1', this)">Reveal Inquiry Finding</button>
+            <div class="rq-answer" id="rq-6-1">
+              <strong>Principle:</strong> The Moon rotates once on its axis in <strong>27.3 days</strong> and revolves once around Earth in the same <strong>27.3 days</strong> (<em>synchronous rotation</em>). Because both periods match, the near side stays locked toward Earth.
+            </div>
+          </div>
+          <div class="rq-item">
+            <span class="rq-tag">RQ 6.2 &middot; Surface Clues</span>
+            <p class="rq-question">How do the dark plains and bright mountains on the Moon preserve evidence of the early Solar System?</p>
+            <button type="button" class="rq-toggle-btn" onclick="toggleRqAnswer('rq-6-2', this)">Reveal Inquiry Finding</button>
+            <div class="rq-answer" id="rq-6-2">
+              <strong>Principle:</strong> The Moon has virtually no atmosphere, wind, or liquid water to cause erosion. Ancient craters in the bright highlands and solidified lava basins (<em>maria</em>) remain frozen records of impacts from 3&ndash;4.5 billion years ago.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="teacher-note">
+        <div class="teacher-note-label">Teacher Facilitation Note &mdash; Lesson 06</div>
+        Ask a volunteer student to act as the &ldquo;Moon&rdquo; and walk in a circle around a central desk (&ldquo;Earth&rdquo;) while always keeping their face toward the desk. Have the class count how many times the student&rsquo;s nose pointed to all four walls of the classroom: <strong>one full spin per orbit</strong>! Contrast this with walking around the desk while facing only the north wall (zero spin), which would show Earth all sides of the Moon.
+      </div>
+
+      <!-- Content + Key Figures -->
+      <div class="editorial-split">
+        <div class="prose-col">
+          <h3>1. Synchronous Rotation (การหมุนรอบตัวเองแบบประสานเวลา)</h3>
+          <p>
+            Earth&rsquo;s only natural satellite orbits at an average distance of <strong>384,400 km</strong>. The Moon completes one orbit relative to distant stars in <strong>27.3 days</strong> (a <em>sidereal month</em>) and spins once on its own axis in the exact same <strong>27.3 days</strong>. Because these two motions are synchronized, humanity never saw the Moon&rsquo;s <em>far side</em> until spacecraft photographed it in 1959.
+          </p>
+
+          <h3>2. Physical Features of the Lunar Surface</h3>
+          <ul>
+            <li><strong>Maria (มาเรีย / ทะเลบนดวงจันทร์):</strong> Large, dark, flat plains visible to the naked eye. Early astronomers mistook them for seas (Latin <em>mare</em>), but they are actually ancient craters flooded by dark volcanic basaltic lava ~3.0&ndash;3.8 billion years ago.</li>
+            <li><strong>Highlands (พื้นที่สูงบนดวงจันทร์):</strong> Bright, rugged, heavily cratered mountainous terrain made of older light-colored rock (<em>anorthosite</em>).</li>
+            <li><strong>Impact Craters &amp; Regolith:</strong> Bowl-shaped depressions blasted out by asteroids and meteoroids. Repeated impacts pulverized surface rock into a fine dusty blanket called <strong>regolith</strong>.</li>
+            <li><strong>No Atmosphere &amp; Low Gravity:</strong> Lunar gravity is about <strong>1/6 of Earth&rsquo;s</strong> (1.62 m/s&sup2;). Without an insulating atmosphere, temperatures swing wildly from <strong>+127&deg;C</strong> in sunlight to <strong>&minus;173&deg;C</strong> in shadow.</li>
+          </ul>
+
+          <h3>3. Origin: The Giant-Impact Hypothesis</h3>
+          <p>
+            About <strong>4.5 billion years ago</strong>, a Mars-sized protoplanet named <em>Theia</em> struck the young proto-Earth at a glancing angle. The collision blasted vaporized mantle rock from both bodies into orbit around Earth, where gravity pulled the debris together into a molten ring that cooled into the Moon. This explains why the Moon has a tiny iron core and rocks nearly identical in oxygen isotopes to Earth&rsquo;s mantle.
+          </p>
+        </div>
+
+        <div class="figures-stack">
+          <div class="figure-card">
+            <div class="figure-label">Mean Distance</div>
+            <div class="figure-value">384,400 km</div>
+            <div class="figure-delta">~30 Earth diameters away</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">Diameter</div>
+            <div class="figure-value">3,474 km</div>
+            <div class="figure-delta">~27% of Earth&rsquo;s width</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">Surface Gravity</div>
+            <div class="figure-value">1.62 m/s&sup2;</div>
+            <div class="figure-delta">~1/6 of Earth (9.81 m/s&sup2;)</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">Rotation = Orbit</div>
+            <div class="figure-value">27.3 days</div>
+            <div class="figure-delta">1:1 synchronous lock</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Lab 1: Synchronous Rotation & Lunar Feature Inspector -->
+      <div class="lab-card">
+        <div class="lab-head">
+          <h3>Interactive Lab 6: Synchronous Rotation &amp; Lunar Surface Explorer</h3>
+          <span class="lab-badge">Orbital Motion &amp; Geology</span>
+        </div>
+        <div class="lab-layout">
+          <div class="space-well">
+            <svg id="svg-lesson6" viewBox="0 0 460 300" aria-label="Synchronous rotation orbital diagram">
+              <defs>
+                <radialGradient id="earthGrad6" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="var(--tide-water)" />
+                  <stop offset="100%" stop-color="var(--earth-ocean)" />
+                </radialGradient>
+              </defs>
+              <!-- Orbit Ring -->
+              <circle cx="230" cy="150" r="105" fill="none" stroke="var(--space-muted)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.6" />
+              <!-- Earth -->
+              <circle cx="230" cy="150" r="24" fill="url(#earthGrad6)" stroke="var(--sun-ray)" stroke-width="1" />
+              <text x="230" y="188" text-anchor="middle" fill="var(--space-ink)" font-size="11" font-family="var(--font-label)">EARTH</text>
+
+              <!-- Moon Group (transformed via JS) -->
+              <g id="moon6-orbit-group" transform="translate(335, 150)">
+                <g id="moon6-spin-group" transform="rotate(0)">
+                  <circle cx="0" cy="0" r="16" fill="var(--moon-lit)" stroke="var(--space-muted)" stroke-width="1" />
+                  <!-- Dark Maria Patches on Near Side (initially facing left toward Earth at angle 0) -->
+                  <ellipse cx="-6" cy="-4" rx="5" ry="3.5" fill="var(--moon-dark)" opacity="0.55" />
+                  <ellipse cx="-5" cy="5" rx="4" ry="2.8" fill="var(--moon-dark)" opacity="0.45" />
+                  <!-- Marker Flag on Near Side facing Earth -->
+                  <line x1="-16" y1="0" x2="-24" y2="0" stroke="var(--sun-core)" stroke-width="2" />
+                  <circle cx="-25" cy="0" r="3.5" fill="var(--highlight-marker)" />
+                </g>
+              </g>
+              <!-- Status Legend in Corner -->
+              <text x="14" y="22" fill="var(--sun-ray)" font-size="11" font-family="var(--font-label)" id="svg6-mode-label">MODE: SYNCHRONOUS (1:1 LOCK)</text>
+              <text x="14" y="286" fill="var(--space-muted)" font-size="10.5" font-family="var(--font-label)">Red Beacon = Moon&rsquo;s Near-Side Flag</text>
+            </svg>
+          </div>
+
+          <div class="lab-controls">
+            <div class="control-group">
+              <label for="slider-l6-angle">
+                <span>Orbital Position Angle</span>
+                <span id="val-l6-angle">0&deg; (Day 0.0)</span>
+              </label>
+              <input type="range" id="slider-l6-angle" min="0" max="360" value="0" oninput="updateLesson6Angle(this.value)">
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn-secondary is-active" id="btn-l6-sync" onclick="setLesson6Mode('sync')">Actual Moon (Synchronous)</button>
+              <button type="button" class="btn-secondary" id="btn-l6-nosync" onclick="setLesson6Mode('nosync')">Hypothetical (No Spin)</button>
+              <button type="button" class="btn-primary" id="btn-l6-play" onclick="toggleLesson6Play()">Play Orbit</button>
+            </div>
+
+            <div class="readout-box">
+              <p class="readout-title">Observation Log</p>
+              <p class="readout-main" id="l6-readout-title">Red Flag Faces Earth Directly</p>
+              <p class="readout-sub" id="l6-readout-desc">
+                In synchronous rotation, as the Moon moves 90&deg; along its orbit, it also rotates 90&deg; on its axis—keeping the same hemisphere locked toward Earth.
+              </p>
+            </div>
+
+            <div>
+              <p class="vocab-section-title" style="margin-bottom: var(--space-xs);">Inspect Lunar Surface Features:</p>
+              <div class="hotspot-grid">
+                <button type="button" class="btn-secondary is-active" onclick="selectLunarFeature('maria', this)">Maria</button>
+                <button type="button" class="btn-secondary" onclick="selectLunarFeature('highlands', this)">Highlands</button>
+                <button type="button" class="btn-secondary" onclick="selectLunarFeature('craters', this)">Craters</button>
+                <button type="button" class="btn-secondary" onclick="selectLunarFeature('giant', this)">Giant Impact</button>
+              </div>
+              <div class="readout-box" style="margin-top: var(--space-sm);">
+                <p class="readout-main" id="l6-feature-title">Lunar Maria (มาเรีย / ทะเลบนดวงจันทร์)</p>
+                <p class="readout-sub" id="l6-feature-desc">
+                  Dark basaltic lava plains covering ~16% of the Moon (mostly on the near side). Formed when magma flooded giant impact basins 3.0&ndash;3.8 billion years ago.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Table 6.1 -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Lunar Maria (มาเรีย)</th>
+              <th>Lunar Highlands (พื้นที่สูง)</th>
+              <th>Earth&rsquo;s Crust (Comparison)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Appearance &amp; Albedo</strong></td>
+              <td>Dark gray plains (low reflectivity)</td>
+              <td>Bright white-gray mountains (high reflectivity)</td>
+              <td>Blue oceans, green/brown continents</td>
+            </tr>
+            <tr>
+              <td><strong>Dominant Rock Type</strong></td>
+              <td>Basalt (dark volcanic lava)</td>
+              <td>Anorthosite (light silicate rock)</td>
+              <td>Granite (continents) &amp; Basalt (ocean floor)</td>
+            </tr>
+            <tr>
+              <td><strong>Estimated Age</strong></td>
+              <td>~3.0 &ndash; 3.8 billion years</td>
+              <td>~4.1 &ndash; 4.5 billion years (oldest)</td>
+              <td>Constantly recycled by plate tectonics</td>
+            </tr>
+            <tr>
+              <td><strong>Crater Density</strong></td>
+              <td>Lower (lava erased older craters)</td>
+              <td>Extremely high (saturated with impacts)</td>
+              <td>Very low (eroded by wind, rain &amp; tectonics)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Bilingual Vocabulary Scaffolds -->
+      <p class="vocab-section-title">Bilingual Vocabulary Scaffold &mdash; Lesson 06</p>
+      <div class="vocab-grid">
+        <div class="vocab-card">
+          <div class="vocab-en">Synchronous Rotation</div>
+          <div class="vocab-th">การหมุนรอบตัวเองแบบประสานเวลา</div>
+          <div class="vocab-phonetic">/SING-kruh-nuhs roh-TAY-shuhn/ &middot; Kaan mun rop tua eng baep pra-saan we-laa</div>
+          <p class="vocab-def">When a moon&rsquo;s spin period equals its orbital period (27.3 days), keeping one side permanently facing its planet.</p>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">Lunar Maria</div>
+          <div class="vocab-th">มาเรีย / ทะเลบนดวงจันทร์</div>
+          <div class="vocab-phonetic">/MAH-ree-uh/ &middot; Tha-le bon duang jan</div>
+          <p class="vocab-def">Dark, flat plains of cooled volcanic basalt inside ancient giant impact basins on the Moon.</p>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">Lunar Highlands</div>
+          <div class="vocab-th">พื้นที่สูงบนดวงจันทร์</div>
+          <div class="vocab-phonetic">/HY-luhndz/ &middot; Phuen-thi sung bon duang jan</div>
+          <p class="vocab-def">Bright, elevated, heavily cratered regions of ancient lunar crust older than the maria.</p>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">Impact Crater &amp; Regolith</div>
+          <div class="vocab-th">หลุมอุกกาบาต และชั้นฝุ่นหิน</div>
+          <div class="vocab-phonetic">/REG-uh-lith/ &middot; Lum uk-kaa-baat / Chan fun hin</div>
+          <p class="vocab-def">Bowl-shaped scars from asteroid strikes and the pulverized dust layer covering the lunar bedrock.</p>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">Giant-Impact Hypothesis</div>
+          <div class="vocab-th">สมมติฐานการชนครั้งใหญ่</div>
+          <div class="vocab-phonetic">/hy-POTH-uh-sis/ &middot; Som-mut-ti-thaan kaan chon khrang yai</div>
+          <p class="vocab-def">Leading scientific theory that the Moon formed from debris after a Mars-sized body (Theia) collided with young Earth.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         LESSON 7: PHASES OF THE MOON
+         ===================================================================== -->
+    <section class="lesson-section" id="lesson-7">
+      <div class="section-head">
+        <div class="lesson-kicker">Lesson 07 &middot; Sun&ndash;Earth&ndash;Moon Viewing Geometry</div>
+        <h2>Phases of the Moon &amp; Lunar Cycles</h2>
+        <p class="thai-subtitle">บทที่ 7: ข้างขึ้น ข้างแรม และดิถีของดวงจันทร์</p>
+      </div>
+
+      <div class="rq-panel">
+        <p class="rq-header">
+          <i data-lucide="compass" aria-hidden="true"></i>
+          <span>Core Inquiry &amp; Research Questions (RQs)</span>
+        </p>
+        <div class="rq-list">
+          <div class="rq-item">
+            <span class="rq-tag">RQ 7.1 &middot; Cause of Phases</span>
+            <p class="rq-question">Does the Moon really change shape or turn off its light during the month? What actually causes Moon phases?</p>
+            <button type="button" class="rq-toggle-btn" onclick="toggleRqAnswer('rq-7-1', this)">Reveal Inquiry Finding</button>
+            <div class="rq-answer" id="rq-7-1">
+              <strong>Principle:</strong> Sunlight always illuminates <strong>exactly 50%</strong> of the Moon. Phases occur because as the Moon orbits Earth, our viewing angle changes—so we see different fractions of that lit half from Earth (not Earth&rsquo;s shadow!).
+            </div>
+          </div>
+          <div class="rq-item">
+            <span class="rq-tag">RQ 7.2 &middot; Two Lunar Months</span>
+            <p class="rq-question">If one orbit of the Moon takes 27.3 days, why do we wait 29.5 days between two Full Moons?</p>
+            <button type="button" class="rq-toggle-btn" onclick="toggleRqAnswer('rq-7-2', this)">Reveal Inquiry Finding</button>
+            <div class="rq-answer" id="rq-7-2">
+              <strong>Principle:</strong> While the Moon orbits Earth for 27.3 days (<em>sidereal month</em>), Earth moves ~27&deg; forward around the Sun. The Moon needs an extra <strong>2.2 days</strong> to catch up and realign with the Sun&ndash;Earth line (<em>synodic month</em> = 29.5 days).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="teacher-note">
+        <div class="teacher-note-label">Teacher Facilitation Note &mdash; Lesson 07</div>
+        Bridge directly to Thai cultural knowledge: Thai learners already know <strong>ขึ้น (Khang Khuen = Waxing)</strong> and <strong>แรม (Khang Raem = Waning)</strong> from Buddhist holy days (<em>Wan Phra</em>: ขึ้น 8 ค่ำ, ขึ้น 15 ค่ำ, แรม 8 ค่ำ, แรม 15 ค่ำ). Emphasize the common misconception: Moon phases are <em>not</em> caused by Earth&rsquo;s shadow—Earth&rsquo;s shadow only causes a Lunar Eclipse!
+      </div>
+
+      <div class="editorial-split">
+        <div class="prose-col">
+          <h3>1. Reflected Sunlight &amp; Viewing Angle</h3>
+          <p>
+            The Moon produces no visible light of its own; it shines solely by reflecting sunlight. At any moment, the Sun illuminates the half of the Moon facing the Sun. As the Moon revolves counterclockwise around Earth, we observe changing portions of the sunlit hemisphere—from <strong>0% (New Moon)</strong> to <strong>100% (Full Moon)</strong> and back again.
+          </p>
+          <h3>2. Waxing (ข้างขึ้น) vs. Waning (ข้างแรม)</h3>
+          <ul>
+            <li><strong>Waxing (ข้างขึ้น / Khang Khuen):</strong> Days 1&ndash;14.7. The lit portion grows larger each night from New Moon toward Full Moon (New &rarr; Waxing Crescent &rarr; First Quarter &rarr; Waxing Gibbous &rarr; Full).</li>
+            <li><strong>Waning (ข้างแรม / Khang Raem):</strong> Days 14.8&ndash;29.5. The lit portion shrinks each night from Full Moon back to New Moon (Full &rarr; Waning Gibbous &rarr; Third Quarter &rarr; Waning Crescent &rarr; New).</li>
+          </ul>
+          <h3>3. Sidereal Month vs. Synodic Month</h3>
+          <p>
+            A <strong>sidereal month (27.3 days)</strong> measures one 360&deg; orbit relative to background stars. A <strong>synodic month (29.5 days)</strong> measures one complete phase cycle (e.g., Full Moon to Full Moon) relative to the Sun—the basis of traditional Thai lunar months.
+          </p>
+        </div>
+
+        <div class="figures-stack">
+          <div class="figure-card">
+            <div class="figure-label">Always Illuminated</div>
+            <div class="figure-value">50.0%</div>
+            <div class="figure-delta">Half of the lunar sphere faces the Sun</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">Sidereal Month</div>
+            <div class="figure-value">27.3 days</div>
+            <div class="figure-delta">True 360&deg; orbit relative to stars</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">Synodic Month</div>
+            <div class="figure-value">29.5 days</div>
+            <div class="figure-delta">Full phase cycle (New to New)</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">Quarter Illumination</div>
+            <div class="figure-value">50% disc</div>
+            <div class="figure-delta">Called &ldquo;Quarter&rdquo; for 1/4 of orbit</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Lab 2: Moon Phase Explorer -->
+      <div class="lab-card">
+        <div class="lab-head">
+          <h3>Interactive Lab 7: Moon Phase Explorer &amp; Thai Lunar Cycle Simulator</h3>
+          <span class="lab-badge">29.5-Day Synodic Cycle</span>
+        </div>
+        <div class="lab-layout">
+          <div class="space-well">
+            <div class="dual-space-grid">
+              <!-- Top-Down Orbital Diagram -->
+              <div>
+                <svg id="svg-lesson7-orbit" viewBox="0 0 320 280" aria-label="Top down Moon phase orbit view">
+                  <!-- Sunlight arrows from left -->
+                  <g stroke="var(--sun-ray)" stroke-width="1.5" opacity="0.85">
+                    <line x1="12" y1="45" x2="55" y2="45" />
+                    <polygon points="55,41 63,45 55,49" fill="var(--sun-ray)" />
+                    <line x1="12" y1="140" x2="55" y2="140" />
+                    <polygon points="55,136 63,140 55,144" fill="var(--sun-ray)" />
+                    <line x1="12" y1="235" x2="55" y2="235" />
+                    <polygon points="55,231 63,235 55,239" fill="var(--sun-ray)" />
+                  </g>
+                  <text x="14" y="24" fill="var(--sun-core)" font-size="10.5" font-family="var(--font-label)">SUNLIGHT &rarr;</text>
+
+                  <!-- Moon Orbit Circle -->
+                  <circle cx="178" cy="140" r="88" fill="none" stroke="var(--space-muted)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.6" />
+
+                  <!-- Earth at center (left half lit by Sun, right half night) -->
+                  <circle cx="178" cy="140" r="22" fill="var(--moon-dark)" stroke="var(--space-muted)" stroke-width="1" />
+                  <path d="M 178 118 A 22 22 0 0 0 178 162 Z" fill="var(--earth-ocean)" />
+                  <text x="178" y="177" text-anchor="middle" fill="var(--space-ink)" font-size="10" font-family="var(--font-label)">EARTH</text>
+
+                  <!-- Viewing Line Earth to Moon -->
+                  <line id="l7-sightline" x1="178" y1="140" x2="90" y2="140" stroke="var(--sun-ray)" stroke-width="1" stroke-dasharray="2 3" opacity="0.7" />
+
+                  <!-- Moon in Orbit (left half always sunlit!) -->
+                  <g id="l7-moon-pos" transform="translate(90, 140)">
+                    <circle cx="0" cy="0" r="14" fill="var(--moon-dark)" stroke="var(--space-muted)" stroke-width="1" />
+                    <path d="M 0 -14 A 14 14 0 0 0 0 14 Z" fill="var(--moon-lit)" />
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Sky View from Earth -->
+              <div class="sky-inset">
+                <span class="sky-caption">View from Earth&rsquo;s Sky</span>
+                <svg id="svg-lesson7-sky" viewBox="0 0 150 150" style="max-width: 150px;" aria-label="Moon appearance from Earth">
+                  <circle cx="75" cy="75" r="56" fill="var(--moon-dark)" stroke="var(--space-muted)" stroke-width="1.2" />
+                  <path id="l7-sky-lit" d="" fill="var(--moon-lit)" />
+                </svg>
+                <div style="font-family: var(--font-label); font-size: var(--label-size); color: var(--space-ink);" id="l7-sky-pct">0% Illuminated</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-controls">
+            <div class="control-group">
+              <label for="slider-l7-day">
+                <span>Synodic Day (0.0 &ndash; 29.5 days)</span>
+                <span id="val-l7-day">Day 0.0 (0&deg;)</span>
+              </label>
+              <input type="range" id="slider-l7-day" min="0" max="295" value="0" oninput="updateLesson7Day(this.value / 10)">
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" onclick="setLesson7Preset(0)">New</button>
+              <button type="button" class="btn-secondary" onclick="setLesson7Preset(3.7)">Wax Crescent</button>
+              <button type="button" class="btn-secondary" onclick="setLesson7Preset(7.4)">1st Quarter</button>
+              <button type="button" class="btn-secondary" onclick="setLesson7Preset(11.1)">Wax Gibbous</button>
+              <button type="button" class="btn-secondary" onclick="setLesson7Preset(14.8)">Full</button>
+              <button type="button" class="btn-secondary" onclick="setLesson7Preset(18.4)">Wan Gibbous</button>
+              <button type="button" class="btn-secondary" onclick="setLesson7Preset(22.1)">3rd Quarter</button>
+              <button type="button" class="btn-secondary" onclick="setLesson7Preset(25.8)">Wan Crescent</button>
+              <button type="button" class="btn-primary" id="btn-l7-play" onclick="toggleLesson7Play()">Animate Month</button>
+            </div>
+
+            <div class="readout-box">
+              <p class="readout-title">Current Lunar Phase Readout</p>
+              <p class="readout-main" id="l7-phase-name">New Moon (จันทร์ดับ / แรม 15 ค่ำ)</p>
+              <p class="readout-sub" id="l7-phase-desc">
+                The Moon sits between Earth and the Sun. Its unlit night side faces Earth (~0% illuminated), and it rises and sets with the Sun (~06:00&ndash;18:00).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Table 7.1 -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Phase (English)</th>
+              <th>Thai Lunar Equivalent</th>
+              <th class="num-col">Day (approx.)</th>
+              <th class="num-col">Lit %</th>
+              <th>Approx. Rise &ndash; Set</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. New Moon</strong></td>
+              <td>จันทร์ดับ (แรม 15 ค่ำ)</td>
+              <td class="num-col">0.0</td>
+              <td class="num-col">0%</td>
+              <td>06:00 &ndash; 18:00 (invisible)</td>
+            </tr>
+            <tr>
+              <td><strong>2. Waxing Crescent</strong></td>
+              <td>จันทร์เสี้ยวข้างขึ้น (ขึ้น 3&ndash;4 ค่ำ)</td>
+              <td class="num-col">3.7</td>
+              <td class="num-col">1&ndash;49%</td>
+              <td>09:00 &ndash; 21:00</td>
+            </tr>
+            <tr>
+              <td><strong>3. First Quarter</strong></td>
+              <td>ข้างขึ้นครึ่งดวง (ขึ้น 8 ค่ำ)</td>
+              <td class="num-col">7.4</td>
+              <td class="num-col">50% (right)</td>
+              <td>12:00 &ndash; 00:00 (midnight)</td>
+            </tr>
+            <tr>
+              <td><strong>4. Waxing Gibbous</strong></td>
+              <td>จันทร์ค่อนดวงข้างขึ้น (ขึ้น 11&ndash;12 ค่ำ)</td>
+              <td class="num-col">11.1</td>
+              <td class="num-col">51&ndash;99%</td>
+              <td>15:00 &ndash; 03:00</td>
+            </tr>
+            <tr>
+              <td><strong>5. Full Moon</strong></td>
+              <td>จันทร์เพ็ญ (ขึ้น 15 ค่ำ)</td>
+              <td class="num-col">14.8</td>
+              <td class="num-col">100%</td>
+              <td>18:00 &ndash; 06:00 (all night)</td>
+            </tr>
+            <tr>
+              <td><strong>6. Waning Gibbous</strong></td>
+              <td>จันทร์ค่อนดวงข้างแรม (แรม 3&ndash;4 ค่ำ)</td>
+              <td class="num-col">18.4</td>
+              <td class="num-col">99&ndash;51%</td>
+              <td>21:00 &ndash; 09:00</td>
+            </tr>
+            <tr>
+              <td><strong>7. Third (Last) Quarter</strong></td>
+              <td>ข้างแรมครึ่งดวง (แรม 8 ค่ำ)</td>
+              <td class="num-col">22.1</td>
+              <td class="num-col">50% (left)</td>
+              <td>00:00 &ndash; 12:00 (noon)</td>
+            </tr>
+            <tr>
+              <td><strong>8. Waning Crescent</strong></td>
+              <td>จันทร์เสี้ยวข้างแรม (แรม 11&ndash;12 ค่ำ)</td>
+              <td class="num-col">25.8</td>
+              <td class="num-col">49&ndash;1%</td>
+              <td>03:00 &ndash; 15:00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="vocab-section-title">Bilingual Vocabulary Scaffold &mdash; Lesson 07</p>
+      <div class="vocab-grid">
+        <div class="vocab-card">
+          <div class="vocab-en">Lunar Phases</div>
+          <div class="vocab-th">ดิถีของดวงจันทร์ (ข้างขึ้น&ndash;ข้างแรม)</div>
+          <div class="vocab-phonetic">/LOO-ner FAY-ziz/ &middot; Di-thi khong duang jan</div>
+          <p class="vocab-def">The repeating sequence of apparent shapes of the Moon&rsquo;s sunlit portion seen from Earth.</p>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">Waxing vs. Waning</div>
+          <div class="vocab-th">ข้างขึ้น vs. ข้างแรม</div>
+          <div class="vocab-phonetic">/WAK-sing/ vs. /WAY-ning/ &middot; Khang khuen / Khang raem</div>
+          <p class="vocab-def">Waxing means the lit area is growing toward Full Moon; waning means the lit area is shrinking toward New Moon.</p>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">Crescent vs. Gibbous</div>
+          <div class="vocab-th">จันทร์เสี้ยว vs. จันทร์ค่อนดวง</div>
+          <div class="vocab-phonetic">/KRES-uhnt/ vs. /GIB-uhs/ &middot; Jan siao / Jan khon duang</div>
+          <p class="vocab-def">Crescent is less than half illuminated (&lt;50%); gibbous is more than half illuminated (&gt;50%) but not yet full.</p>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">Synodic Month</div>
+          <div class="vocab-th">เดือนทางจันทรคติ (29.5 วัน)</div>
+          <div class="vocab-phonetic">/sih-NOD-ik muhnth/ &middot; Duean thaang jan-tha-ra-kha-ti</div>
+          <p class="vocab-def">The 29.5-day cycle from one New Moon to the next New Moon, 2.2 days longer than the 27.3-day sidereal orbit.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         LESSON 8: SOLAR ECLIPSES AND SHADOWS
+         ===================================================================== -->
+    <section class="lesson-section" id="lesson-8">
+      <div class="section-head">
+        <div class="lesson-kicker">Lesson 08 &middot; Shadow Cones, Alignment &amp; Angular Size</div>
+        <h2>Solar Eclipses and Shadows</h2>
+        <p class="thai-subtitle">บทที่ 8: สุริยุปราคาและเงาของวัตถุท้องฟ้า</p>
+      </div>
+
+      <div class="rq-panel">
+        <p class="rq-header">
+          <i data-lucide="compass" aria-hidden="true"></i>
+          <span>Core Inquiry &amp; Research Questions (RQs)</span>
+        </p>
+        <div class="rq-list">
+          <div class="rq-item">
+            <span class="rq-tag">RQ 8.1 &middot; The 400&times; Coincidence</span>
+            <p class="rq-question">The Sun is 400 times wider than the Moon. How can the tiny Moon block out the entire Sun?</p>
+            <button type="button" class="rq-toggle-btn" onclick="toggleRqAnswer('rq-8-1', this)">Reveal Inquiry Finding</button>
+            <div class="rq-answer" id="rq-8-1">
+              <strong>Principle:</strong> The Sun is ~400 times wider than the Moon, <em>and</em> it is ~400 times farther from Earth! As a result, both appear nearly the exact same angular size in Earth&rsquo;s sky (~0.5&deg;).
+            </div>
+          </div>
+          <div class="rq-item">
+            <span class="rq-tag">RQ 8.2 &middot; Why Not Every Month?</span>
+            <p class="rq-question">If a solar eclipse happens at New Moon, why don&rsquo;t we experience a solar eclipse every New Moon?</p>
+            <button type="button" class="rq-toggle-btn" onclick="toggleRqAnswer('rq-8-2', this)">Reveal Inquiry Finding</button>
+            <div class="rq-answer" id="rq-8-2">
+              <strong>Principle:</strong> The Moon&rsquo;s orbit is tilted by <strong>~5.1&deg;</strong> relative to Earth&rsquo;s orbital plane (the ecliptic). Most months the Moon&rsquo;s shadow passes above or below Earth; eclipses occur only when New Moon happens near an orbital crossing point (<em>node</em>).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="teacher-note">
+        <div class="teacher-note-label">Teacher Facilitation Note &mdash; Lesson 08</div>
+        Have students hold a small coin (1-baht coin) close to one eye to block a distant classroom clock or lamp—illustrating how angular size depends on both diameter and distance. Stress solar viewing safety: <strong>never</strong> look directly at a partial or annular solar eclipse without certified ISO 12312-2 solar eclipse glasses or a pinhole projector!
+      </div>
+
+      <div class="editorial-split">
+        <div class="prose-col">
+          <h3>1. Anatomy of Shadows: Umbra, Penumbra &amp; Antumbra</h3>
+          <p>
+            Because the Sun is an extended light source (not a tiny pinpoint), any opaque body like the Moon casts two main shadow regions—and a third extension when the umbra ends in space:
+          </p>
+          <ul>
+            <li><strong>Umbra (เงามืด):</strong> The dark, inner cone-shaped shadow where sunlight is <strong>completely blocked</strong>. Observers standing inside the Moon&rsquo;s umbra see a <strong>Total Solar Eclipse (สุริยุปราคาเต็มดวง)</strong>, revealing the Sun&rsquo;s faint outer corona.</li>
+            <li><strong>Penumbra (เงามัว):</strong> The wider, lighter outer shadow where only part of the Sun is blocked. Observers in the penumbra see a <strong>Partial Solar Eclipse (สุริยุปราคาบางส่วน)</strong>.</li>
+            <li><strong>Antumbra (เงามัวต่อขยาย):</strong> When the Moon is near <strong>apogee</strong> (farthest from Earth), its umbra tapers to a point before reaching Earth&rsquo;s surface. Observers in the antumbra see an <strong>Annular Solar Eclipse (สุริยุปราคาวงแหวน)</strong>—a bright &ldquo;ring of fire&rdquo; around the dark Moon.</li>
+          </ul>
+          <h3>2. Alignment &amp; Orbital Tilt</h3>
+          <p>
+            A solar eclipse requires <strong>Sun &rarr; Moon &rarr; Earth (S&ndash;M&ndash;E)</strong> alignment at <strong>New Moon</strong>, when the Moon is positioned near one of its two orbital <em>nodes</em>. Because the umbra track on Earth is narrow (typically 100&ndash;270 km wide), totality lasts at most ~7.5 minutes at any single location.
+          </p>
+        </div>
+
+        <div class="figures-stack">
+          <div class="figure-card">
+            <div class="figure-label">Solar Alignment</div>
+            <div class="figure-value">S &ndash; M &ndash; E</div>
+            <div class="figure-delta">Occurs only during New Moon</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">Orbital Tilt</div>
+            <div class="figure-value">~5.1&deg;</div>
+            <div class="figure-delta">Prevents monthly eclipses</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">Apparent Angular Size</div>
+            <div class="figure-value">~0.5&deg;</div>
+            <div class="figure-delta">Sun &amp; Moon match from Earth</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">Perigee vs. Apogee</div>
+            <div class="figure-value">363k &ndash; 406k km</div>
+            <div class="figure-delta">Controls Total vs. Annular</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Lab 3: Solar vs. Lunar Eclipse Shadow Geometry Simulator -->
+      <div class="lab-card">
+        <div class="lab-head">
+          <h3>Interactive Lab 8: Eclipse Shadow Geometry Simulator (Umbra / Penumbra / Antumbra)</h3>
+          <span class="lab-badge">Ray Geometry &amp; Orbital Tilt</span>
+        </div>
+        <div class="lab-layout">
+          <div class="space-well">
+            <svg id="svg-eclipse" viewBox="0 0 500 280" aria-label="Eclipse shadow cone geometry simulator">
+              <!-- Sun on the left -->
+              <circle cx="38" cy="140" r="34" fill="var(--sun-core)" />
+              <text x="38" y="192" text-anchor="middle" fill="var(--sun-ray)" font-size="10.5" font-family="var(--font-label)">SUN</text>
+
+              <!-- Dynamic Shadow Layers rendered by JS -->
+              <g id="eclipse-penumbra-layer"></g>
+              <g id="eclipse-umbra-layer"></g>
+              <g id="eclipse-rays-layer"></g>
+
+              <!-- Earth and Moon positions updated by JS -->
+              <g id="eclipse-bodies-layer"></g>
+            </svg>
+            <div style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-sm); padding-top: var(--space-sm); border-top: 1px solid color-mix(in srgb, var(--space-muted) 25%, transparent);">
+              <span style="font-family: var(--font-label); font-size: var(--label-size); color: var(--sun-ray);" id="eclipse-sky-label">OBSERVER SKY VIEW:</span>
+              <svg id="svg-eclipse-sky" viewBox="0 0 120 60" style="width: 120px; height: 60px;" aria-label="Observer eclipse sky preview"></svg>
+            </div>
+          </div>
+
+          <div class="lab-controls">
+            <div class="btn-row">
+              <button type="button" class="btn-secondary is-active" id="btn-ec-solar" onclick="setEclipseMode('solar')">Solar Eclipse (S&ndash;M&ndash;E)</button>
+              <button type="button" class="btn-secondary" id="btn-ec-lunar" onclick="setEclipseMode('lunar')">Lunar Eclipse (S&ndash;E&ndash;M)</button>
+            </div>
+
+            <div class="control-group">
+              <label for="slider-ec-dist">
+                <span>Moon Distance (Perigee &harr; Apogee)</span>
+                <span id="val-ec-dist">363,300 km (Perigee)</span>
+              </label>
+              <input type="range" id="slider-ec-dist" min="0" max="100" value="15" oninput="updateEclipseSim()">
+            </div>
+
+            <div class="control-group">
+              <label for="slider-ec-tilt">
+                <span>Vertical Offset / Orbital Tilt</span>
+                <span id="val-ec-tilt">0.0&deg; (Aligned at Node)</span>
+              </label>
+              <input type="range" id="slider-ec-tilt" min="-100" max="100" value="0" oninput="updateEclipseSim()">
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn-secondary is-active" id="btn-tog-umbra" onclick="toggleEclipseLayer('umbra', this)">Umbra: On</button>
+              <button type="button" class="btn-secondary is-active" id="btn-tog-penumbra" onclick="toggleEclipseLayer('penumbra', this)">Penumbra: On</button>
+              <button type="button" class="btn-secondary is-active" id="btn-tog-rays" onclick="toggleEclipseLayer('rays', this)">Light Rays: On</button>
+            </div>
+
+            <div class="readout-box">
+              <p class="readout-title">Eclipse Outcome</p>
+              <p class="readout-main" id="ec-outcome-title">Total Solar Eclipse (สุริยุปราคาเต็มดวง)</p>
+              <p class="readout-sub" id="ec-outcome-desc">
+                The Moon is near perigee and aligned at the orbital node. Its dark umbra cone reaches Earth&rsquo;s surface, blocking the Sun completely along the path of totality.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="vocab-section-title">Bilingual Vocabulary Scaffold &mdash; Lesson 08</p>
+      <div class="vocab-grid">
+        <div class="vocab-card">
+          <div class="vocab-en">Solar Eclipse</div>
+          <div class="vocab-th">สุริยุปราคา</div>
+          <div class="vocab-phonetic">/SOH-ler ih-KLIPS/ &middot; Su-ri-yup-pa-raa-khaa</div>
+          <p class="vocab-def">Occurs at New Moon when the Moon passes directly between the Sun and Earth, casting its shadow onto Earth.</p>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">Umbra</div>
+          <div class="vocab-th">เงามืด</div>
+          <div class="vocab-phonetic">/UHM-bruh/ &middot; Ngao muet</div>
+          <p class="vocab-def">The darkest central cone of a shadow where all direct light from the Sun is blocked, causing total eclipses.</p>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">Penumbra</div>
+          <div class="vocab-th">เงามัว</div>
+          <div class="vocab-phonetic">/puh-NUHM-bruh/ &middot; Ngao mua</div>
+          <p class="vocab-def">The lighter outer shadow surrounding the umbra where only a fraction of the Sun is hidden, causing partial eclipses.</p>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">Annular Eclipse</div>
+          <div class="vocab-th">สุริยุปราคาวงแหวน</div>
+          <div class="vocab-phonetic">/AN-yuh-ler/ &middot; Su-ri-yup-pa-raa-khaa wong waen</div>
+          <p class="vocab-def">Occurs when the Moon is near apogee (too far for its umbra to reach Earth), leaving a bright ring of sunlight visible.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         LESSON 9: LUNAR ECLIPSES AND OCEAN TIDES
+         ===================================================================== -->
+    <section class="lesson-section" id="lesson-9">
+      <div class="section-head">
+        <div class="lesson-kicker">Lesson 09 &middot; Earth&rsquo;s Shadow &amp; Gravitational Tidal Forces</div>
+        <h2>Lunar Eclipses and Ocean Tides</h2>
+        <p class="thai-subtitle">บทที่ 9: จันทรุปราคา และปรากฏการณ์น้ำขึ้น&ndash;น้ำลง</p>
+      </div>
+
+      <div class="rq-panel">
+        <p class="rq-header">
+          <i data-lucide="compass" aria-hidden="true"></i>
+          <span>Core Inquiry &amp; Research Questions (RQs)</span>
+        </p>
+        <div class="rq-list">
+          <div class="rq-item">
+            <span class="rq-tag">RQ 9.1 &middot; The Copper-Red Moon</span>
+            <p class="rq-question">During a Total Lunar Eclipse, why does the Moon turn coppery-red (&ldquo;Blood Moon&rdquo;) instead of vanishing completely?</p>
+            <button type="button" class="rq-toggle-btn" onclick="toggleRqAnswer('rq-9-1', this)">Reveal Inquiry Finding</button>
+            <div class="rq-answer" id="rq-9-1">
+              <strong>Principle:</strong> Earth&rsquo;s atmosphere bends (refracts) sunlight around Earth into the umbra. Short blue wavelengths scatter away in the air, while long <strong>red wavelengths</strong> pass through and illuminate the Moon—just like all of Earth&rsquo;s sunrises and sunsets projected onto the Moon!
+            </div>
+          </div>
+          <div class="rq-item">
+            <span class="rq-tag">RQ 9.2 &middot; Extreme vs. Gentle Tides</span>
+            <p class="rq-question">Why do extreme Spring Tides happen twice a month (at both New and Full Moon), while gentle Neap Tides happen at Quarter Moons?</p>
+            <button type="button" class="rq-toggle-btn" onclick="toggleRqAnswer('rq-9-2', this)">Reveal Inquiry Finding</button>
+            <div class="rq-answer" id="rq-9-2">
+              <strong>Principle:</strong> At New Moon and Full Moon, the Sun, Earth, and Moon align in a straight line (0&deg; or 180&deg;), so solar and lunar tidal pulls <strong>add together</strong> (<em>Spring Tide</em>). At First and Third Quarters (90&deg;), their pulls act perpendicular to each other and <strong>partially cancel</strong> (<em>Neap Tide</em>).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="teacher-note">
+        <div class="teacher-note-label">Teacher Facilitation Note &mdash; Lesson 09</div>
+        Watch for a classic false cognate: in English, <strong>Spring Tide (น้ำเกิด / Naam koet)</strong> has <em>nothing</em> to do with the Spring season! It comes from the verb &ldquo;to spring forth&rdquo; (rise vigorously) and happens every two weeks. Connect this to coastal Thailand (e.g., Chao Phraya estuary and Andaman/Gulf coasts), where fishermen plan around <em>Naam koet</em> (Spring) and <em>Naam taai</em> (Neap).
+      </div>
+
+      <div class="editorial-split">
+        <div class="prose-col">
+          <h3>1. Lunar Eclipses (จันทรุปราคา)</h3>
+          <p>
+            A lunar eclipse happens when <strong>Earth moves directly between the Sun and the Moon (S&ndash;E&ndash;M)</strong> during a <strong>Full Moon</strong> near a lunar node. Because Earth is ~3.7&times; wider than the Moon, Earth&rsquo;s umbra is huge—so a total lunar eclipse can last over <strong>1 hour and 40 minutes</strong> and can be watched safely with the naked eye by anyone on Earth&rsquo;s night side.
+          </p>
+          <ul>
+            <li><strong>Total Lunar Eclipse (จันทรุปราคาเต็มดวง):</strong> The entire Moon enters Earth&rsquo;s umbra and glows copper-red due to atmospheric refraction.</li>
+            <li><strong>Partial Lunar Eclipse (จันทรุปราคาบางส่วน):</strong> Only part of the Moon passes through the umbra; a curved dark bite appears on the Moon.</li>
+            <li><strong>Penumbral Lunar Eclipse (จันทรุปราคาเงามัว):</strong> The Moon passes only through Earth&rsquo;s outer penumbra, causing subtle shading.</li>
+          </ul>
+
+          <h3>2. Gravitational Ocean Tides (น้ำขึ้น &ndash; น้ำลง)</h3>
+          <p>
+            Ocean tides are the rhythmic rise and fall of sea levels driven mainly by the <strong>Moon&rsquo;s gravitational pull (~68%)</strong> and secondarily by the <strong>Sun&rsquo;s gravity (~32%)</strong>. Although the Sun is vastly more massive, the Moon is ~390&times; closer, giving it more than double the Sun&rsquo;s tidal influence.
+          </p>
+          <p>
+            Gravity creates <strong>two opposite tidal bulges</strong> on Earth: one on the side facing the Moon (strongest gravitational pull) and one on the far side (where inertia exceeds the weaker lunar pull). As Earth rotates beneath these bulges once every <strong>24 hours 50 minutes</strong>, most coasts experience <strong>two high tides</strong> and <strong>two low tides</strong> per lunar day.
+          </p>
+        </div>
+
+        <div class="figures-stack">
+          <div class="figure-card">
+            <div class="figure-label">Lunar Alignment</div>
+            <div class="figure-value">S &ndash; E &ndash; M</div>
+            <div class="figure-delta">Occurs only during Full Moon</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">Lunar Tidal Share</div>
+            <div class="figure-value">~68%</div>
+            <div class="figure-delta">Solar tidal share is ~32%</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">Tidal Day</div>
+            <div class="figure-value">24h 50m</div>
+            <div class="figure-delta">2 High &amp; 2 Low tides per cycle</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">Max Totality</div>
+            <div class="figure-value">~107 min</div>
+            <div class="figure-delta">Safe to view with naked eyes</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Comparison Table 9.1: Solar vs Lunar Eclipses -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Comparison Factor</th>
+              <th>Solar Eclipse (สุริยุปราคา)</th>
+              <th>Lunar Eclipse (จันทรุปราคา)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Alignment Order</strong></td>
+              <td>Sun &ndash; Moon &ndash; Earth (S&ndash;M&ndash;E)</td>
+              <td>Sun &ndash; Earth &ndash; Moon (S&ndash;E&ndash;M)</td>
+            </tr>
+            <tr>
+              <td><strong>Required Moon Phase</strong></td>
+              <td>New Moon (จันทร์ดับ)</td>
+              <td>Full Moon (จันทร์เพ็ญ)</td>
+            </tr>
+            <tr>
+              <td><strong>Shadow Cast By</strong></td>
+              <td>Moon casts shadow onto Earth</td>
+              <td>Earth casts shadow onto Moon</td>
+            </tr>
+            <tr>
+              <td><strong>Totality Duration</strong></td>
+              <td>Brief (at most ~7.5 minutes)</td>
+              <td>Long (up to ~1 hour 47 minutes)</td>
+            </tr>
+            <tr>
+              <td><strong>Visibility Footprint</strong></td>
+              <td>Narrow path across Earth (~100&ndash;270 km wide)</td>
+              <td>Entire night-side hemisphere of Earth</td>
+            </tr>
+            <tr>
+              <td><strong>Eye Safety</strong></td>
+              <td>Requires ISO 12312-2 solar filters (except brief totality)</td>
+              <td>100% safe to observe with the naked eye</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Lab 4: Gravitational Tide Alignment Simulator -->
+      <div class="lab-card">
+        <div class="lab-head">
+          <h3>Interactive Lab 9: Gravitational Tide Alignment Simulator (Spring vs. Neap Tides)</h3>
+          <span class="lab-badge">Constructive &amp; Destructive Bulges</span>
+        </div>
+        <div class="lab-layout">
+          <div class="space-well">
+            <svg id="svg-tides" viewBox="0 0 460 280" aria-label="Earth ocean tidal bulge simulator">
+              <!-- Sun Direction from Left -->
+              <rect x="6" y="40" width="14" height="200" rx="4" fill="var(--sun-core)" opacity="0.85" />
+              <text x="30" y="144" fill="var(--sun-ray)" font-size="10.5" font-family="var(--font-label)" transform="rotate(-90 30 144)" text-anchor="middle">SUN GRAVITY &larr;</text>
+
+              <!-- Moon Orbit Path -->
+              <circle cx="245" cy="140" r="108" fill="none" stroke="var(--space-muted)" stroke-width="1" stroke-dasharray="4 4" opacity="0.55" />
+
+              <!-- Ocean Tidal Bulge Envelope (Rotated & Scaled by JS) -->
+              <ellipse id="tide-solar-bulge" cx="245" cy="140" rx="54" ry="42" fill="var(--sun-core)" opacity="0.18" stroke="var(--sun-ray)" stroke-width="1" stroke-dasharray="3 3" />
+              <g id="tide-lunar-bulge-group" transform="translate(245, 140) rotate(0)">
+                <ellipse cx="0" cy="0" rx="68" ry="38" fill="var(--tide-water)" opacity="0.52" stroke="var(--tide-water)" stroke-width="1.5" />
+              </g>
+
+              <!-- Earth Core -->
+              <circle cx="245" cy="140" r="28" fill="var(--earth-land)" stroke="var(--space-ink)" stroke-width="1.2" />
+              <!-- Coastal Observer Dot -->
+              <g id="tide-observer-group" transform="translate(245, 140) rotate(0)">
+                <circle cx="28" cy="0" r="4.5" fill="var(--highlight-marker)" stroke="var(--space-ink)" stroke-width="1" />
+              </g>
+              <text x="245" y="144" text-anchor="middle" fill="var(--space-ink)" font-size="10" font-family="var(--font-label)">EARTH</text>
+
+              <!-- Moon Position -->
+              <g id="tide-moon-group" transform="translate(353, 140)">
+                <circle cx="0" cy="0" r="12" fill="var(--moon-lit)" stroke="var(--space-muted)" stroke-width="1" />
+                <text x="0" y="24" text-anchor="middle" fill="var(--space-ink)" font-size="10" font-family="var(--font-label)">MOON</text>
+              </g>
+            </svg>
+            <!-- 24h Tide Height Curve -->
+            <div style="width: 100%; margin-top: var(--space-sm); padding-top: var(--space-sm); border-top: 1px solid color-mix(in srgb, var(--space-muted) 25%, transparent);">
+              <svg id="svg-tide-curve" viewBox="0 0 460 72" style="width: 100%; height: 72px;" aria-label="24-hour tidal height wave"></svg>
+            </div>
+          </div>
+
+          <div class="lab-controls">
+            <div class="control-group">
+              <label for="slider-tide-angle">
+                <span>Moon&ndash;Earth&ndash;Sun Angle</span>
+                <span id="val-tide-angle">0&deg; (New Moon)</span>
+              </label>
+              <input type="range" id="slider-tide-angle" min="0" max="360" value="0" oninput="updateTideSim()">
+            </div>
+
+            <div class="control-group">
+              <label for="slider-tide-hour">
+                <span>Earth Rotation (Coastal Observer Hour)</span>
+                <span id="val-tide-hour">00:00 (High Tide)</span>
+              </label>
+              <input type="range" id="slider-tide-hour" min="0" max="24" step="0.5" value="0" oninput="updateTideSim()">
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" onclick="setTidePreset(180)">New Moon (Spring)</button>
+              <button type="button" class="btn-secondary" onclick="setTidePreset(90)">1st Quarter (Neap)</button>
+              <button type="button" class="btn-secondary" onclick="setTidePreset(0)">Full Moon (Spring)</button>
+              <button type="button" class="btn-secondary" onclick="setTidePreset(270)">3rd Quarter (Neap)</button>
+            </div>
+
+            <div class="readout-box">
+              <p class="readout-title">Tidal Regime Readout</p>
+              <p class="readout-main" id="tide-regime-title">Spring Tide (น้ำเกิด &mdash; Maximum Range)</p>
+              <p class="readout-sub" id="tide-regime-desc">
+                Moon and Sun align at 0&deg;/180&deg;. Their gravitational bulges overlap constructively, producing the highest high tides and lowest low tides of the month.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="vocab-section-title">Bilingual Vocabulary Scaffold &mdash; Lesson 09</p>
+      <div class="vocab-grid">
+        <div class="vocab-card">
+          <div class="vocab-en">Lunar Eclipse</div>
+          <div class="vocab-th">จันทรุปราคา</div>
+          <div class="vocab-phonetic">/LOO-ner ih-KLIPS/ &middot; Jan-tha-rup-pa-raa-khaa</div>
+          <p class="vocab-def">Occurs at Full Moon when Earth passes between the Sun and the Moon, casting Earth&rsquo;s shadow across the Moon.</p>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">Spring Tide</div>
+          <div class="vocab-th">น้ำเกิด (ช่วงน้ำขึ้นสูงสุด&ndash;ลงต่ำสุด)</div>
+          <div class="vocab-phonetic">/SPRING tyd/ &middot; Naam koet</div>
+          <p class="vocab-def">Extreme tidal range during New Moon and Full Moon when Sun and Moon gravitational pulls align and reinforce each other.</p>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">Neap Tide</div>
+          <div class="vocab-th">น้ำตาย (ช่วงต่างระดับน้ำน้อย)</div>
+          <div class="vocab-phonetic">/NEEP tyd/ &middot; Naam taai</div>
+          <p class="vocab-def">Minimal tidal range during First and Third Quarter Moons when Sun and Moon pull at a 90&deg; angle, partially canceling.</p>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">Tidal Bulge</div>
+          <div class="vocab-th">ส่วนนูนของน้ำขึ้น</div>
+          <div class="vocab-phonetic">/TY-duhl buhlj/ &middot; Suan nun khong naam khuen</div>
+          <p class="vocab-def">Two opposite ocean swellings on Earth caused by lunar gravity on the near side and inertia on the far side.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         LESSON 10: OBJECTS IN THE SOLAR SYSTEM
+         ===================================================================== -->
+    <section class="lesson-section" id="lesson-10">
+      <div class="section-head">
+        <div class="lesson-kicker">Lesson 10 &middot; Planetary Taxonomy &amp; Small Solar System Bodies</div>
+        <h2>Objects in the Solar System</h2>
+        <p class="thai-subtitle">บทที่ 10: วัตถุในระบบสุริยะและการจำแนกประเภท</p>
+      </div>
+
+      <div class="rq-panel">
+        <p class="rq-header">
+          <i data-lucide="compass" aria-hidden="true"></i>
+          <span>Core Inquiry &amp; Research Questions (RQs)</span>
+        </p>
+        <div class="rq-list">
+          <div class="rq-item">
+            <span class="rq-tag">RQ 10.1 &middot; The Frost Line Divide</span>
+            <p class="rq-question">Why are the four inner planets small and rocky, whereas the four outer planets are huge spheres of gas and ice?</p>
+            <button type="button" class="rq-toggle-btn" onclick="toggleRqAnswer('rq-10-1', this)">Reveal Inquiry Finding</button>
+            <div class="rq-answer" id="rq-10-1">
+              <strong>Principle:</strong> Close to the young Sun, intense heat vaporized water and light gases, leaving only high-melting-point metals and silicate rocks to form the <em>Terrestrial planets</em>. Beyond the <strong>frost line</strong> (past Mars), cold temperatures allowed ices and massive hydrogen/helium envelopes to accumulate into <em>Gas and Ice Giants</em>.
+            </div>
+          </div>
+          <div class="rq-item">
+            <span class="rq-tag">RQ 10.2 &middot; Planet vs. Dwarf Planet &amp; Space Rocks</span>
+            <p class="rq-question">What single rule separates Pluto from Neptune, and how does the same rock change names as it falls to Earth?</p>
+            <button type="button" class="rq-toggle-btn" onclick="toggleRqAnswer('rq-10-2', this)">Reveal Inquiry Finding</button>
+            <div class="rq-answer" id="rq-10-2">
+              <strong>Principle:</strong> Both Pluto and Neptune orbit the Sun and are round, but Pluto has <em>not</em> cleared its orbital neighborhood of Kuiper Belt objects—making it a <strong>Dwarf Planet</strong>. Meanwhile, a rocky fragment in space is a <strong>meteoroid</strong>, burning in air it is a <strong>meteor</strong>, and landed on Earth it is a <strong>meteorite</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="teacher-note">
+        <div class="teacher-note-label">Teacher Facilitation Note &mdash; Lesson 10</div>
+        Use a memorable location-based chant for Thai bilingual students: <strong>&ldquo;In Space = Meteoroid (สะเก็ดดาว), In the Sky = Meteor (ดาวตก/ผีพุ่งไต้), On the Ground = Meteorite (อุกกาบาต).&rdquo;</strong> Also check comet tails: students often assume a comet&rsquo;s tail trails behind its path of motion, whereas solar wind and radiation pressure always push the gas tail straight <em>away from the Sun</em>!
+      </div>
+
+      <div class="editorial-split">
+        <div class="prose-col">
+          <h3>1. The Eight Planets: Three Structural Families</h3>
+          <ul>
+            <li><strong>Terrestrial (Inner) Planets (ดาวเคราะห์หิน):</strong> <em>Mercury, Venus, Earth, Mars</em>. Small, high density, solid rocky crusts, metallic cores, few or no moons, zero ring systems.</li>
+            <li><strong>Gas Giants (ดาวเคราะห์แก๊สยักษ์):</strong> <em>Jupiter, Saturn</em>. Enormous, low density, composed mostly of hydrogen (H<sub>2</sub>) and helium (He), surrounded by rings and dozens of moons.</li>
+            <li><strong>Ice Giants (ดาวเคราะห์น้ำแข็งยักษ์):</strong> <em>Uranus, Neptune</em>. Rich in denser volatile &ldquo;ices&rdquo; (water, ammonia, methane) around rocky cores; atmospheric methane gives them cyan and deep-blue hues.</li>
+          </ul>
+
+          <h3>2. Dwarf Planets &amp; Small Solar System Bodies</h3>
+          <ul>
+            <li><strong>Dwarf Planets (ดาวเคราะห์แคระ):</strong> Orbit the Sun and are round by self-gravity, but share their orbit with other debris (<em>Pluto, Eris, Haumea, Makemake</em> in the Kuiper Belt; <em>Ceres</em> in the Asteroid Belt).</li>
+            <li><strong>Asteroids (ดาวเคราะห์น้อย):</strong> Rocky and metallic leftovers orbiting mainly in the <strong>Asteroid Belt</strong> between Mars and Jupiter (2.2&ndash;3.2 AU).</li>
+            <li><strong>Comets (ดาวหาง):</strong> &ldquo;Dirty snowballs&rdquo; of ice, frozen gases, and dust from the Kuiper Belt or distant Oort Cloud. Near the Sun, ice sublimates into a glowing <strong>coma</strong> and twin tails pointing <em>away from the Sun</em>.</li>
+            <li><strong>Meteoroid &rarr; Meteor &rarr; Meteorite:</strong> Named strictly by location—in space (<em>meteoroid</em>), glowing streak in Earth&rsquo;s atmosphere (<em>meteor</em>), or surviving rock on Earth&rsquo;s surface (<em>meteorite</em>).</li>
+          </ul>
+        </div>
+
+        <div class="figures-stack">
+          <div class="figure-card">
+            <div class="figure-label">Sun&rsquo;s Mass Share</div>
+            <div class="figure-value">99.86%</div>
+            <div class="figure-delta">All planets &amp; debris = 0.14%</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">1 Astronomical Unit</div>
+            <div class="figure-value">149.6M km</div>
+            <div class="figure-delta">Mean Earth&ndash;Sun distance</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">Asteroid Belt Zone</div>
+            <div class="figure-value">2.2 &ndash; 3.2 AU</div>
+            <div class="figure-delta">Between Mars &amp; Jupiter</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">IAU Planet Criteria</div>
+            <div class="figure-value">3 Rules</div>
+            <div class="figure-delta">Orbit Sun &middot; Round &middot; Cleared Path</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Lab 5: Solar System Classification Sorting Lab -->
+      <div class="lab-card">
+        <div class="lab-head">
+          <h3>Interactive Lab 10: Solar System Object Classification &amp; Sorting Challenge</h3>
+          <span class="lab-badge" id="sort-progress-badge">0 / 12 Objects Sorted</span>
+        </div>
+        <div class="sorting-deck">
+          <div class="object-card">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <span class="vocab-section-title" id="sort-card-index">Specimen 1 of 12</span>
+              <span style="font-family: var(--font-label); font-size: var(--label-size); color: var(--secondary);" id="sort-score-text">Score: 0</span>
+            </div>
+            <div>
+              <h4 style="margin: 0; font-size: 1.45rem; color: var(--primary);" id="sort-obj-name">Mercury (ดาวพุธ)</h4>
+            </div>
+            <div class="object-clue" id="sort-obj-clue">
+              Closest planet to the Sun (0.39 AU). Small, dense, heavily cratered silicate crust, iron core, no moons, and no rings.
+            </div>
+            <div class="feedback-banner is-neutral" id="sort-feedback">
+              Select the correct classification category on the right based on the specimen&rsquo;s physical properties and orbit.
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" onclick="prevSortCard()">&larr; Previous</button>
+              <button type="button" class="btn-primary" onclick="nextSortCard()">Next Specimen &rarr;</button>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <p class="vocab-section-title">Assign to Solar System Category:</p>
+            <div class="category-grid">
+              <button type="button" class="cat-btn" onclick="classifyCurrentObject('terrestrial')">
+                <strong>Terrestrial Planet</strong>
+                <span>ดาวเคราะห์หิน (Inner Rocky)</span>
+              </button>
+              <button type="button" class="cat-btn" onclick="classifyCurrentObject('gas')">
+                <strong>Gas Giant</strong>
+                <span>ดาวเคราะห์แก๊สยักษ์ (H₂ / He)</span>
+              </button>
+              <button type="button" class="cat-btn" onclick="classifyCurrentObject('ice')">
+                <strong>Ice Giant</strong>
+                <span>ดาวเคราะห์น้ำแข็งยักษ์</span>
+              </button>
+              <button type="button" class="cat-btn" onclick="classifyCurrentObject('dwarf')">
+                <strong>Dwarf Planet</strong>
+                <span>ดาวเคราะห์แคระ (Uncleared Orbit)</span>
+              </button>
+              <button type="button" class="cat-btn" onclick="classifyCurrentObject('small')">
+                <strong>Small Body</strong>
+                <span>Asteroid / Comet / Meteor-family</span>
+              </button>
+            </div>
+
+            <div>
+              <p class="vocab-section-title" style="margin-bottom: var(--space-xs);">Specimen Checklist:</p>
+              <div class="sorted-chips" id="sort-checklist"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Table 10.1: Planets & Dwarf Planets -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Object (English / ไทย)</th>
+              <th>Classification</th>
+              <th class="num-col">Distance (AU)</th>
+              <th class="num-col">Diameter (Earth = 1)</th>
+              <th class="num-col">Known Moons</th>
+              <th>Signature Feature</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mercury</strong> (ดาวพุธ)</td>
+              <td>Terrestrial</td>
+              <td class="num-col">0.39</td>
+              <td class="num-col">0.38</td>
+              <td class="num-col">0</td>
+              <td>Extreme day/night temperature swings; cratered</td>
+            </tr>
+            <tr>
+              <td><strong>Venus</strong> (ดาวศุกร์)</td>
+              <td>Terrestrial</td>
+              <td class="num-col">0.72</td>
+              <td class="num-col">0.95</td>
+              <td class="num-col">0</td>
+              <td>Runaway CO<sub>2</sub> greenhouse (~465&deg;C); retrograde spin</td>
+            </tr>
+            <tr>
+              <td><strong>Earth</strong> (โลก)</td>
+              <td>Terrestrial</td>
+              <td class="num-col">1.00</td>
+              <td class="num-col">1.00</td>
+              <td class="num-col">1</td>
+              <td>Liquid surface water &amp; life-supporting N<sub>2</sub>/O<sub>2</sub> air</td>
+            </tr>
+            <tr>
+              <td><strong>Mars</strong> (ดาวอังคาร)</td>
+              <td>Terrestrial</td>
+              <td class="num-col">1.52</td>
+              <td class="num-col">0.53</td>
+              <td class="num-col">2</td>
+              <td>Iron oxide (&ldquo;rust&rdquo;) red dust; Olympus Mons volcano</td>
+            </tr>
+            <tr>
+              <td><strong>Ceres</strong> (เซเรส)</td>
+              <td>Dwarf Planet</td>
+              <td class="num-col">2.77</td>
+              <td class="num-col">0.07</td>
+              <td class="num-col">0</td>
+              <td>Largest object inside the Asteroid Belt</td>
+            </tr>
+            <tr>
+              <td><strong>Jupiter</strong> (ดาวพฤหัสบดี)</td>
+              <td>Gas Giant</td>
+              <td class="num-col">5.20</td>
+              <td class="num-col">11.20</td>
+              <td class="num-col">95</td>
+              <td>Largest planet; Great Red Spot storm; H<sub>2</sub>/He</td>
+            </tr>
+            <tr>
+              <td><strong>Saturn</strong> (ดาวเสาร์)</td>
+              <td>Gas Giant</td>
+              <td class="num-col">9.58</td>
+              <td class="num-col">9.45</td>
+              <td class="num-col">146</td>
+              <td>Spectacular icy ring system; density &lt; water</td>
+            </tr>
+            <tr>
+              <td><strong>Uranus</strong> (ดาวยูเรนัส)</td>
+              <td>Ice Giant</td>
+              <td class="num-col">19.20</td>
+              <td class="num-col">4.01</td>
+              <td class="num-col">28</td>
+              <td>Tilted 98&deg; on its side; cyan methane haze</td>
+            </tr>
+            <tr>
+              <td><strong>Neptune</strong> (ดาวเนปจูน)</td>
+              <td>Ice Giant</td>
+              <td class="num-col">30.05</td>
+              <td class="num-col">3.88</td>
+              <td class="num-col">16</td>
+              <td>Fastest supersonic winds; deep azure methane</td>
+            </tr>
+            <tr>
+              <td><strong>Pluto</strong> (ดาวพลูโต)</td>
+              <td>Dwarf Planet</td>
+              <td class="num-col">39.48</td>
+              <td class="num-col">0.19</td>
+              <td class="num-col">5</td>
+              <td>Kuiper Belt world with nitrogen-ice heart plain</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="vocab-section-title">Bilingual Vocabulary Scaffold &mdash; Lesson 10</p>
+      <div class="vocab-grid">
+        <div class="vocab-card">
+          <div class="vocab-en">Terrestrial vs. Giant Planets</div>
+          <div class="vocab-th">ดาวเคราะห์หิน vs. ดาวเคราะห์ยักษ์</div>
+          <div class="vocab-phonetic">/tuh-RES-tree-uhl/ &middot; Daao khro hin / Daao khro yak</div>
+          <p class="vocab-def">Rocky, dense inner worlds (Mercury&ndash;Mars) contrasted with massive outer Gas Giants (Jupiter, Saturn) and Ice Giants (Uranus, Neptune).</p>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">Dwarf Planet</div>
+          <div class="vocab-th">ดาวเคราะห์แคระ</div>
+          <div class="vocab-phonetic">/DWORF PLAN-it/ &middot; Daao khro khrae</div>
+          <p class="vocab-def">A round body orbiting the Sun that has not cleared smaller debris from its orbital path (e.g., Pluto, Ceres, Eris).</p>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">Asteroid &amp; Comet</div>
+          <div class="vocab-th">ดาวเคราะห์น้อย และ ดาวหาง</div>
+          <div class="vocab-phonetic">/AS-tuh-royd/ &middot; /KOM-it/ &middot; Daao khro noi / Daao haang</div>
+          <p class="vocab-def">Asteroids are rocky bodies mostly between Mars and Jupiter; comets are icy bodies that grow tails pointing away from the Sun.</p>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">Meteoroid / Meteor / Meteorite</div>
+          <div class="vocab-th">สะเก็ดดาว / ดาวตก / อุกกาบาต</div>
+          <div class="vocab-phonetic">Sa-ket daao / Daao tok / Uk-kaa-baat</div>
+          <p class="vocab-def">One object named by place: orbiting in space (meteoroid), glowing in the air (meteor), or landed on Earth (meteorite).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CUMULATIVE SYNTHESIS QUIZ (LESSONS 6-10)
+         ===================================================================== -->
+    <section class="lesson-section" id="assessment">
+      <div class="section-head">
+        <div class="lesson-kicker">Formative Synthesis Check &middot; All 5 Units</div>
+        <h2>Grade 9 Bilingual Mastery Assessment</h2>
+        <p class="thai-subtitle">แบบทดสอบประเมินความเข้าใจครบทั้ง 5 บทเรียน (บทที่ 6&ndash;10)</p>
+      </div>
+      <div class="quiz-grid" id="quiz-container"></div>
+    </section>
+
+  </main>
+
+  <footer class="doc-footer">
+    <span>Grade 9 (Matthayom 3) Bilingual Earth &amp; Space Science Teaching Guide &mdash; Units 06&ndash;10</span>
+    <span>Curriculum Grounding: Moon Dynamics, Lunar Phases, Solar &amp; Lunar Eclipses, Ocean Tides, and Solar System Classification.</span>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =======================================================================
+       1. APPLICATION STATE & PERSISTENCE (notebookAppApi)
+       ======================================================================= */
+    const appState = {
+      showTeacherNotes: false,
+      showBilingual: true,
+      l6Mode: `sync`,
+      l6Angle: 0,
+      l6Feature: `maria`,
+      l7Day: 0,
+      eclipseMode: `solar`,
+      ecDist: 15,
+      ecTilt: 0,
+      ecLayers: { umbra: true, penumbra: true, rays: true },
+      tideAngle: 0,
+      tideHour: 0,
+      sortIdx: 0,
+      sortedStatus: {},
+      quizAnswers: {}
+    };
+
+    let l6Timer = null;
+    let l7Timer = null;
+
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* gracefully ignore in local preview */
+        }
+      }
+      updateMasterySummary();
+    }
+
+    function updateMasterySummary() {
+      const quizCorrect = Object.keys(appState.quizAnswers).filter(function(qId) {
+        const q = QUIZ_QUESTIONS.find(function(item) { return item.id === qId; });
+        return q && appState.quizAnswers[qId] === q.correct;
+      }).length;
+      const sortedCount = Object.keys(appState.sortedStatus).filter(function(k) {
+        return appState.sortedStatus[k] === true;
+      }).length;
+      const pill = document.getElementById(`mastery-summary`);
+      if (pill) {
+        pill.textContent = `Mastery: ${quizCorrect}/10 Quiz \u00B7 ${sortedCount}/12 Sorted`;
+      }
+    }
+
+    /* =======================================================================
+       2. GLOBAL HEADER & INQUIRY CONTROLS
+       ======================================================================= */
+    function toggleTeacherNotes() {
+      appState.showTeacherNotes = !appState.showTeacherNotes;
+      applyGlobalToggles();
+      saveAppState();
+    }
+
+    function toggleBilingualScaffolds() {
+      appState.showBilingual = !appState.showBilingual;
+      applyGlobalToggles();
+      saveAppState();
+    }
+
+    function applyGlobalToggles() {
+      const body = document.body;
+      const btnT = document.getElementById(`btn-toggle-teacher`);
+      const lblT = document.getElementById(`label-teacher-btn`);
+      if (appState.showTeacherNotes) {
+        body.classList.add(`show-teacher-notes`);
+        if (btnT) btnT.setAttribute(`aria-pressed`, `true`);
+        if (lblT) lblT.textContent = `Hide Teacher Notes`;
+      } else {
+        body.classList.remove(`show-teacher-notes`);
+        if (btnT) btnT.setAttribute(`aria-pressed`, `false`);
+        if (lblT) lblT.textContent = `Show Teacher Notes`;
+      }
+
+      const btnB = document.getElementById(`btn-toggle-bilingual`);
+      const lblB = document.getElementById(`label-bilingual-btn`);
+      if (appState.showBilingual) {
+        body.classList.remove(`hide-bilingual`);
+        if (btnB) btnB.setAttribute(`aria-pressed`, `true`);
+        if (lblB) lblB.textContent = `Thai Scaffolds: On`;
+      } else {
+        body.classList.add(`hide-bilingual`);
+        if (btnB) btnB.setAttribute(`aria-pressed`, `false`);
+        if (lblB) lblB.textContent = `Thai Scaffolds: Off`;
+      }
+    }
+
+    function toggleRqAnswer(id, btn) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      const open = box.classList.toggle(`is-open`);
+      if (btn) {
+        btn.textContent = open ? `Hide Inquiry Finding` : `Reveal Inquiry Finding`;
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Click Again to Confirm Reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `Reset Progress`;
+
+      appState.sortedStatus = {};
+      appState.quizAnswers = {};
+      appState.sortIdx = 0;
+      renderSortCard();
+      renderQuiz();
+      saveAppState();
+    }
+
+    function exportStudyReport() {
+      const rows = [`Type,Item,Status,Detail`];
+      SORT_SPECIMENS.forEach(function(item) {
+        const done = appState.sortedStatus[item.id] ? `Classified` : `Pending`;
+        rows.push(`"Sorting","${item.name}","${done}","${item.categoryLabel}"`);
+      });
+      QUIZ_QUESTIONS.forEach(function(q, i) {
+        const ans = appState.quizAnswers[q.id];
+        const status = ans === undefined ? `Unanswered` : (ans === q.correct ? `Correct` : `Needs Review`);
+        rows.push(`"Quiz Q${i + 1}","${q.lesson}","${status}","${q.prompt.replace(/"/g, `''`)}"`);
+      });
+      const csv = rows.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `grade9_astronomy_mastery.csv`
+        });
+      }
+    }
+
+    /* =======================================================================
+       3. LESSON 6: SYNCHRONOUS ROTATION & LUNAR FEATURES
+       ======================================================================= */
+    const LUNAR_FEATURES = {
+      maria: {
+        title: `Lunar Maria (มาเรีย / ทะเลบนดวงจันทร์)`,
+        desc: `Dark basaltic lava plains covering ~16% of the Moon (mostly on the near side). Formed when magma flooded giant impact basins 3.0\u20133.8 billion years ago.`
+      },
+      highlands: {
+        title: `Lunar Highlands (พื้นที่สูงบนดวงจันทร์)`,
+        desc: `Bright, rugged mountains composed of older anorthosite crust (4.1\u20134.5 billion years old). High albedo reflects more sunlight than the dark maria.`
+      },
+      craters: {
+        title: `Impact Craters & Regolith (หลุมอุกกาบาตและฝุ่นหิน)`,
+        desc: `Bowl-shaped craters carved by asteroid strikes and preserved without wind or water erosion, covered in fine pulverized dust called regolith.`
+      },
+      giant: {
+        title: `Giant-Impact Hypothesis (สมมติฐานการชนครั้งใหญ่)`,
+        desc: `4.5 billion years ago, a Mars-sized protoplanet (Theia) collided with proto-Earth, ejecting mantle debris into orbit that coalesced into the Moon.`
+      }
+    };
+
+    function setLesson6Mode(mode) {
+      appState.l6Mode = mode;
+      const btnSync = document.getElementById(`btn-l6-sync`);
+      const btnNo = document.getElementById(`btn-l6-nosync`);
+      if (btnSync) btnSync.classList.toggle(`is-active`, mode === `sync`);
+      if (btnNo) btnNo.classList.toggle(`is-active`, mode === `nosync`);
+      renderLesson6();
+      saveAppState();
+    }
+
+    function updateLesson6Angle(val) {
+      appState.l6Angle = Number(val);
+      renderLesson6();
+    }
+
+    function toggleLesson6Play() {
+      const btn = document.getElementById(`btn-l6-play`);
+      if (l6Timer) {
+        clearInterval(l6Timer);
+        l6Timer = null;
+        if (btn) btn.textContent = `Play Orbit`;
+        return;
+      }
+      if (btn) btn.textContent = `Pause Orbit`;
+      l6Timer = setInterval(function() {
+        appState.l6Angle = (appState.l6Angle + 3) % 360;
+        const slider = document.getElementById(`slider-l6-angle`);
+        if (slider) slider.value = appState.l6Angle;
+        renderLesson6();
+      }, 45);
+    }
+
+    function renderLesson6() {
+      const deg = appState.l6Angle;
+      const rad = (deg * Math.PI) / 180;
+      const cx = 230 + 105 * Math.cos(-rad);
+      const cy = 150 + 105 * Math.sin(-rad);
+      const orbitGroup = document.getElementById(`moon6-orbit-group`);
+      const spinGroup = document.getElementById(`moon6-spin-group`);
+      const lblVal = document.getElementById(`val-l6-angle`);
+      const modeLbl = document.getElementById(`svg6-mode-label`);
+      const rTitle = document.getElementById(`l6-readout-title`);
+      const rDesc = document.getElementById(`l6-readout-desc`);
+
+      if (orbitGroup) orbitGroup.setAttribute(`transform`, `translate(${cx.toFixed(1)}, ${cy.toFixed(1)})`);
+      const spinDeg = appState.l6Mode === `sync` ? -deg : 0;
+      if (spinGroup) spinGroup.setAttribute(`transform`, `rotate(${spinDeg.toFixed(1)})`);
+
+      const days = ((deg / 360) * 27.3).toFixed(1);
+      if (lblVal) lblVal.textContent = `${deg}\u00B0 (Day ${days})`;
+
+      if (appState.l6Mode === `sync`) {
+        if (modeLbl) modeLbl.textContent = `MODE: SYNCHRONOUS (1:1 LOCK)`;
+        if (rTitle) rTitle.textContent = `Red Flag Always Faces Earth`;
+        if (rDesc) rDesc.textContent = `At ${deg}\u00B0 of orbit, the Moon has spun ${deg}\u00B0 on its axis. The near-side beacon stays locked pointing directly at Earth.`;
+      } else {
+        if (modeLbl) modeLbl.textContent = `MODE: NON-ROTATING (HYPOTHETICAL)`;
+        if (rTitle) rTitle.textContent = `Without Spin, All Sides Would Appear`;
+        if (rDesc) rDesc.textContent = `If the Moon did not rotate (0\u00B0 spin), the red flag would keep pointing left—so Earth observers would see the far side at 180\u00B0!`;
+      }
+    }
+
+    function selectLunarFeature(key, btn) {
+      const data = LUNAR_FEATURES[key];
+      if (!data) return;
+      appState.l6Feature = key;
+      const parent = btn ? btn.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`button`).forEach(function(b) { b.classList.remove(`is-active`); });
+      }
+      if (btn) btn.classList.add(`is-active`);
+      const t = document.getElementById(`l6-feature-title`);
+      const d = document.getElementById(`l6-feature-desc`);
+      if (t) t.textContent = data.title;
+      if (d) d.textContent = data.desc;
+      saveAppState();
+    }
+
+    /* =======================================================================
+       4. LESSON 7: MOON PHASES SIMULATOR
+       ======================================================================= */
+    const PHASE_INFO = [
+      { min: 0, max: 1.5, name: `New Moon (จันทร์ดับ / แรม 15 ค่ำ)`, desc: `The Moon is between Earth and Sun. Its dark night side faces Earth (~0% lit); it rises at ~06:00 and sets at ~18:00.` },
+      { min: 1.5, max: 6.0, name: `Waxing Crescent (จันทร์เสี้ยวข้างขึ้น)`, desc: `A growing sliver on the right side (1\u201349% lit). Best seen in the western sky shortly after sunset.` },
+      { min: 6.0, max: 8.8, name: `First Quarter (ข้างขึ้นครึ่งดวง / ขึ้น 8 ค่ำ)`, desc: `Half the lunar disk (right side) is illuminated (50%). Rises around noon and sets near midnight.` },
+      { min: 8.8, max: 13.3, name: `Waxing Gibbous (จันทร์ค่อนดวงข้างขึ้น)`, desc: `More than half illuminated (51\u201399%) and growing toward Full Moon. Rises in the afternoon.` },
+      { min: 13.3, max: 16.3, name: `Full Moon (จันทร์เพ็ญ / ขึ้น 15 ค่ำ)`, desc: `Earth lies between the Sun and Moon (opposite side from Sun). The entire near side is 100% illuminated all night (~18:00\u201306:00).` },
+      { min: 16.3, max: 20.8, name: `Waning Gibbous (จันทร์ค่อนดวงข้างแรม)`, desc: `More than half lit (99\u201351%) and shrinking each night. Rises in the late evening.` },
+      { min: 20.8, max: 23.6, name: `Third Quarter (ข้างแรมครึ่งดวง / แรม 8 ค่ำ)`, desc: `Half the lunar disk (left side) is illuminated (50%). Rises around midnight and stays visible in the morning sky.` },
+      { min: 23.6, max: 28.0, name: `Waning Crescent (จันทร์เสี้ยวข้างแรม)`, desc: `A thin shrinking sliver on the left side (49\u20131% lit), visible low in the eastern sky before sunrise.` },
+      { min: 28.0, max: 29.6, name: `New Moon (จันทร์ดับ / แรม 15 ค่ำ)`, desc: `Completing the 29.5-day synodic cycle as the Moon returns to alignment with the Sun.` }
+    ];
+
+    function updateLesson7Day(day) {
+      appState.l7Day = Number(day);
+      renderLesson7();
+    }
+
+    function setLesson7Preset(day) {
+      appState.l7Day = day;
+      const slider = document.getElementById(`slider-l7-day`);
+      if (slider) slider.value = Math.round(day * 10);
+      renderLesson7();
+      saveAppState();
+    }
+
+    function toggleLesson7Play() {
+      const btn = document.getElementById(`btn-l7-play`);
+      if (l7Timer) {
+        clearInterval(l7Timer);
+        l7Timer = null;
+        if (btn) btn.textContent = `Animate Month`;
+        return;
+      }
+      if (btn) btn.textContent = `Pause Month`;
+      l7Timer = setInterval(function() {
+        appState.l7Day = (appState.l7Day + 0.2) % 29.5;
+        const slider = document.getElementById(`slider-l7-day`);
+        if (slider) slider.value = Math.round(appState.l7Day * 10);
+        renderLesson7();
+      }, 60);
+    }
+
+    function renderLesson7() {
+      const day = appState.l7Day;
+      const frac = day / 29.5;
+      const angleRad = frac * 2 * Math.PI;
+      const deg = Math.round(frac * 360);
+
+      // Position Moon in top-down diagram: Day 0 = left (between Sun & Earth)
+      // Counterclockwise orbit from top view: start at (-88, 0), move down-right at quarter
+      const mx = 178 - 88 * Math.cos(angleRad);
+      const my = 140 + 88 * Math.sin(angleRad);
+      const moonPos = document.getElementById(`l7-moon-pos`);
+      const sight = document.getElementById(`l7-sightline`);
+      if (moonPos) moonPos.setAttribute(`transform`, `translate(${mx.toFixed(1)}, ${my.toFixed(1)})`);
+      if (sight) {
+        sight.setAttribute(`x2`, mx.toFixed(1));
+        sight.setAttribute(`y2`, my.toFixed(1));
+      }
+
+      // Compute illumination percentage & draw sky-view SVG path
+      const illum = (1 - Math.cos(angleRad)) / 2;
+      const pct = Math.round(illum * 100);
+      const skyPct = document.getElementById(`l7-sky-pct`);
+      if (skyPct) skyPct.textContent = `${pct}% Illuminated`;
+
+      // Sky view path on circle cx=75, cy=75, r=56
+      const r = 56;
+      const cx = 75;
+      const cy = 75;
+      const k = Math.cos(angleRad); // +1 at New, 0 at Quarters, -1 at Full
+      const rx = Math.abs(k) * r;
+      let pathD = ``;
+      if (pct <= 1) {
+        pathD = ``;
+      } else if (pct >= 99) {
+        pathD = `M ${cx} ${cy - r} A ${r} ${r} 0 1 1 ${cx} ${cy + r} A ${r} ${r} 0 1 1 ${cx} ${cy - r} Z`;
+      } else if (frac < 0.5) {
+        // Waxing: right limb lit (sweep=1 from top to bottom)
+        const innerSweep = k > 0 ? 0 : 1;
+        pathD = `M ${cx} ${cy - r} A ${r} ${r} 0 0 1 ${cx} ${cy + r} A ${rx.toFixed(2)} ${r} 0 0 ${innerSweep} ${cx} ${cy - r} Z`;
+      } else {
+        // Waning: left limb lit (sweep=0 from top to bottom)
+        const innerSweep = k > 0 ? 1 : 0;
+        pathD = `M ${cx} ${cy - r} A ${r} ${r} 0 0 0 ${cx} ${cy + r} A ${rx.toFixed(2)} ${r} 0 0 ${innerSweep} ${cx} ${cy - r} Z`;
+      }
+      const skyPath = document.getElementById(`l7-sky-lit`);
+      if (skyPath) skyPath.setAttribute(`d`, pathD);
+
+      const lbl = document.getElementById(`val-l7-day`);
+      if (lbl) lbl.textContent = `Day ${day.toFixed(1)} (${deg}\u00B0)`;
+
+      const match = PHASE_INFO.find(function(p) { return day >= p.min && day <= p.max; }) || PHASE_INFO[0];
+      const pName = document.getElementById(`l7-phase-name`);
+      const pDesc = document.getElementById(`l7-phase-desc`);
+      if (pName) pName.textContent = match.name;
+      if (pDesc) pDesc.textContent = match.desc;
+    }
+
+    /* =======================================================================
+       5. LESSON 8: ECLIPSE SHADOW GEOMETRY SIMULATOR
+       ======================================================================= */
+    function setEclipseMode(mode) {
+      appState.eclipseMode = mode;
+      const bS = document.getElementById(`btn-ec-solar`);
+      const bL = document.getElementById(`btn-ec-lunar`);
+      if (bS) bS.classList.toggle(`is-active`, mode === `solar`);
+      if (bL) bL.classList.toggle(`is-active`, mode === `lunar`);
+      updateEclipseSim();
+      saveAppState();
+    }
+
+    function toggleEclipseLayer(layer, btn) {
+      appState.ecLayers[layer] = !appState.ecLayers[layer];
+      if (btn) {
+        btn.classList.toggle(`is-active`, appState.ecLayers[layer]);
+        const name = layer.charAt(0).toUpperCase() + layer.slice(1);
+        btn.textContent = `${name}: ${appState.ecLayers[layer] ? `On` : `Off`}`;
+      }
+      updateEclipseSim();
+    }
+
+    function updateEclipseSim() {
+      const distSlider = document.getElementById(`slider-ec-dist`);
+      const tiltSlider = document.getElementById(`slider-ec-tilt`);
+      if (distSlider) appState.ecDist = Number(distSlider.value);
+      if (tiltSlider) appState.ecTilt = Number(tiltSlider.value);
+
+      const distKm = Math.round(363300 + (appState.ecDist / 100) * (405500 - 363300));
+      const tiltDeg = ((appState.ecTilt / 100) * 5.1).toFixed(1);
+
+      const distLbl = document.getElementById(`val-ec-dist`);
+      const tiltLbl = document.getElementById(`val-ec-tilt`);
+      if (distLbl) {
+        const tag = appState.ecDist < 25 ? `Perigee` : (appState.ecDist > 75 ? `Apogee` : `Mean`);
+        distLbl.textContent = `${distKm.toLocaleString()} km (${tag})`;
+      }
+      if (tiltLbl) {
+        tiltLbl.textContent = `${tiltDeg}\u00B0 ${Math.abs(Number(tiltDeg)) < 0.6 ? `(Aligned at Node)` : `(Tilted Off Plane)`}`;
+      }
+
+      const penLayer = document.getElementById(`eclipse-penumbra-layer`);
+      const umbLayer = document.getElementById(`eclipse-umbra-layer`);
+      const rayLayer = document.getElementById(`eclipse-rays-layer`);
+      const bodyLayer = document.getElementById(`eclipse-bodies-layer`);
+      const skySvg = document.getElementById(`svg-eclipse-sky`);
+      const outTitle = document.getElementById(`ec-outcome-title`);
+      const outDesc = document.getElementById(`ec-outcome-desc`);
+
+      const sunX = 38;
+      const sunY = 140;
+      const sunR = 34;
+      const tiltOffsetY = (appState.ecTilt / 100) * 52;
+
+      if (appState.eclipseMode === `solar`) {
+        // Sun -> Moon -> Earth
+        const earthX = 430;
+        const earthY = 140;
+        const earthR = 26;
+        // Moon moves closer to Earth at Perigee (dist=0 -> x=290) and farther at Apogee (dist=100 -> x=215)
+        const moonX = 290 - (appState.ecDist / 100) * 75;
+        const moonY = 140 + tiltOffsetY;
+        const moonR = 11;
+
+        // Umbra apex x from similar triangles: (sunX + ... )
+        const apexLen = (moonR * (moonX - sunX)) / (sunR - moonR);
+        const apexX = moonX + apexLen;
+
+        // Penumbra widening cone to x=495
+        const slopePen = (sunR + moonR) / (moonX - sunX);
+        const penEndTop = moonY - moonR - slopePen * (495 - moonX);
+        const penEndBot = moonY + moonR + slopePen * (495 - moonX);
+
+        if (penLayer) {
+          penLayer.innerHTML = appState.ecLayers.penumbra
+            ? `<polygon points="${moonX},${moonY - moonR} 495,${penEndTop.toFixed(1)} 495,${penEndBot.toFixed(1)} ${moonX},${moonY + moonR}" fill="var(--penumbra-fill)" opacity="0.65" />`
+            : ``;
+        }
+        if (umbLayer) {
+          let umbHtml = ``;
+          if (appState.ecLayers.umbra) {
+            umbHtml += `<polygon points="${moonX},${moonY - moonR} ${apexX.toFixed(1)},${moonY} ${moonX},${moonY + moonR}" fill="var(--umbra-fill)" stroke="var(--space-muted)" stroke-width="0.6" />`;
+            // Antumbra beyond apex if apex < 495
+            if (apexX < 495) {
+              const slopeUmb = (sunR - moonR) / (moonX - sunX);
+              const antTop = moonY - slopeUmb * (495 - apexX);
+              const antBot = moonY + slopeUmb * (495 - apexX);
+              umbHtml += `<polygon points="${apexX.toFixed(1)},${moonY} 495,${antTop.toFixed(1)} 495,${antBot.toFixed(1)}" fill="var(--penumbra-fill)" opacity="0.35" stroke="var(--sun-ray)" stroke-width="0.6" stroke-dasharray="3 3" />`;
+            }
+          }
+          umbLayer.innerHTML = umbHtml;
+        }
+        if (rayLayer) {
+          rayLayer.innerHTML = appState.ecLayers.rays
+            ? `<g stroke="var(--sun-ray)" stroke-width="0.85" opacity="0.65">
+                 <line x1="${sunX}" y1="${sunY - sunR}" x2="${apexX.toFixed(1)}" y2="${moonY}" />
+                 <line x1="${sunX}" y1="${sunY + sunR}" x2="${apexX.toFixed(1)}" y2="${moonY}" />
+                 <line x1="${sunX}" y1="${sunY - sunR}" x2="495" y2="${penEndBot.toFixed(1)}" stroke-dasharray="3 3" />
+                 <line x1="${sunX}" y1="${sunY + sunR}" x2="495" y2="${penEndTop.toFixed(1)}" stroke-dasharray="3 3" />
+               </g>`
+            : ``;
+        }
+        if (bodyLayer) {
+          bodyLayer.innerHTML = `
+            <circle cx="${moonX}" cy="${moonY}" r="${moonR}" fill="var(--moon-lit)" stroke="var(--space-muted)" stroke-width="1" />
+            <text x="${moonX}" y="${moonY - 16}" text-anchor="middle" fill="var(--space-ink)" font-size="10" font-family="var(--font-label)">MOON</text>
+            <circle cx="${earthX}" cy="${earthY}" r="${earthR}" fill="var(--earth-ocean)" stroke="var(--space-ink)" stroke-width="1" />
+            <text x="${earthX}" y="${earthY + 42}" text-anchor="middle" fill="var(--space-ink)" font-size="10" font-family="var(--font-label)">EARTH</text>
+          `;
+        }
+
+        // Determine Solar Eclipse outcome
+        const absTilt = Math.abs(tiltOffsetY);
+        if (absTilt > 34) {
+          if (outTitle) outTitle.textContent = `No Solar Eclipse (Shadow Misses Earth)`;
+          if (outDesc) outDesc.textContent = `Due to the Moon\u2019s orbital tilt (${tiltDeg}\u00B0), both the umbra and penumbra pass above or below Earth.`;
+          if (skySvg) skySvg.innerHTML = `<circle cx="60" cy="30" r="20" fill="var(--sun-core)" />`;
+        } else if (absTilt > 18) {
+          if (outTitle) outTitle.textContent = `Partial Solar Eclipse (สุริยุปราคาบางส่วน)`;
+          if (outDesc) outDesc.textContent = `Earth enters only the Moon\u2019s outer penumbra. Observers see a dark crescent bite taken out of the Sun.`;
+          if (skySvg) skySvg.innerHTML = `<circle cx="60" cy="30" r="20" fill="var(--sun-core)" /><circle cx="72" cy="20" r="19" fill="var(--space-canvas)" />`;
+        } else if (apexX >= earthX - earthR) {
+          if (outTitle) outTitle.textContent = `Total Solar Eclipse (สุริยุปราคาเต็มดวง)`;
+          if (outDesc) outDesc.textContent = `The Moon is close enough (near perigee) that its dark umbra cone reaches Earth\u2019s surface, completely covering the Sun\u2019s disk and revealing the corona.`;
+          if (skySvg) skySvg.innerHTML = `<circle cx="60" cy="30" r="23" fill="var(--sun-ray)" opacity="0.35" /><circle cx="60" cy="30" r="19" fill="var(--umbra-fill)" stroke="var(--sun-ray)" stroke-width="1" />`;
+        } else {
+          if (outTitle) outTitle.textContent = `Annular Solar Eclipse (สุริยุปราคาวงแหวน)`;
+          if (outDesc) outDesc.textContent = `Near apogee (${distKm.toLocaleString()} km), the Moon appears slightly smaller than the Sun. Its umbra ends before Earth, placing Earth in the antumbra to reveal a bright \u201Cring of fire.\u201D`;
+          if (skySvg) skySvg.innerHTML = `<circle cx="60" cy="30" r="20" fill="var(--sun-core)" /><circle cx="60" cy="30" r="16" fill="var(--umbra-fill)" />`;
+        }
+      } else {
+        // Lunar Eclipse: Sun -> Earth -> Moon
+        const earthX = 270;
+        const earthY = 140;
+        const earthR = 24;
+        const moonX = 365 + (appState.ecDist / 100) * 65;
+        const moonY = 140 + tiltOffsetY;
+        const moonR = 9;
+
+        const apexLen = (earthR * (earthX - sunX)) / (sunR - earthR);
+        const apexX = earthX + apexLen;
+        const slopePen = (sunR + earthR) / (earthX - sunX);
+        const penEndTop = earthY - earthR - slopePen * (495 - earthX);
+        const penEndBot = earthY + earthR + slopePen * (495 - earthX);
+
+        if (penLayer) {
+          penLayer.innerHTML = appState.ecLayers.penumbra
+            ? `<polygon points="${earthX},${earthY - earthR} 495,${penEndTop.toFixed(1)} 495,${penEndBot.toFixed(1)} ${earthX},${earthY + earthR}" fill="var(--penumbra-fill)" opacity="0.65" />`
+            : ``;
+        }
+        if (umbLayer) {
+          umbLayer.innerHTML = appState.ecLayers.umbra
+            ? `<polygon points="${earthX},${earthY - earthR} ${apexX.toFixed(1)},${earthY} ${earthX},${earthY + earthR}" fill="var(--umbra-fill)" stroke="var(--space-muted)" stroke-width="0.6" />`
+            : ``;
+        }
+        if (rayLayer) {
+          rayLayer.innerHTML = appState.ecLayers.rays
+            ? `<g stroke="var(--sun-ray)" stroke-width="0.85" opacity="0.65">
+                 <line x1="${sunX}" y1="${sunY - sunR}" x2="${apexX.toFixed(1)}" y2="${earthY}" />
+                 <line x1="${sunX}" y1="${sunY + sunR}" x2="${apexX.toFixed(1)}" y2="${earthY}" />
+               </g>`
+            : ``;
+        }
+        if (bodyLayer) {
+          bodyLayer.innerHTML = `
+            <circle cx="${earthX}" cy="${earthY}" r="${earthR}" fill="var(--earth-ocean)" stroke="var(--space-ink)" stroke-width="1" />
+            <text x="${earthX}" y="${earthY + 38}" text-anchor="middle" fill="var(--space-ink)" font-size="10" font-family="var(--font-label)">EARTH</text>
+            <circle cx="${moonX}" cy="${moonY}" r="${moonR}" fill="var(--moon-lit)" stroke="var(--space-muted)" stroke-width="1" />
+            <text x="${moonX}" y="${moonY - 14}" text-anchor="middle" fill="var(--space-ink)" font-size="10" font-family="var(--font-label)">MOON</text>
+          `;
+        }
+
+        const umbHalfAtMoon = earthR * Math.max(0, 1 - (moonX - earthX) / apexLen);
+        const absTilt = Math.abs(tiltOffsetY);
+        if (absTilt <= umbHalfAtMoon - moonR * 0.5) {
+          if (outTitle) outTitle.textContent = `Total Lunar Eclipse \u2014 Copper \u201CBlood Moon\u201D (จันทรุปราคาเต็มดวง)`;
+          if (outDesc) outDesc.textContent = `The entire Full Moon passes inside Earth\u2019s large umbra. Refracted red sunlight through Earth\u2019s atmosphere turns the Moon coppery-red.`;
+          if (skySvg) skySvg.innerHTML = `<circle cx="60" cy="30" r="20" fill="var(--moon-blood)" />`;
+        } else if (absTilt <= umbHalfAtMoon + moonR) {
+          if (outTitle) outTitle.textContent = `Partial Lunar Eclipse (จันทรุปราคาบางส่วน)`;
+          if (outDesc) outDesc.textContent = `Part of the Moon enters Earth\u2019s dark umbra while the rest remains in the penumbra, casting Earth\u2019s curved shadow across the Moon.`;
+          if (skySvg) skySvg.innerHTML = `<circle cx="60" cy="30" r="20" fill="var(--moon-lit)" /><circle cx="72" cy="22" r="18" fill="var(--umbra-fill)" opacity="0.88" />`;
+        } else if (absTilt <= 40) {
+          if (outTitle) outTitle.textContent = `Penumbral Lunar Eclipse (จันทรุปราคาเงามัว)`;
+          if (outDesc) outDesc.textContent = `The Moon travels only through Earth\u2019s outer penumbra, resulting in a subtle, gentle dimming across one edge.`;
+          if (skySvg) skySvg.innerHTML = `<circle cx="60" cy="30" r="20" fill="var(--moon-lit)" opacity="0.72" />`;
+        } else {
+          if (outTitle) outTitle.textContent = `No Lunar Eclipse (Full Moon Misses Shadow)`;
+          if (outDesc) outDesc.textContent = `Because the Moon\u2019s orbit is tilted (${tiltDeg}\u00B0), the Full Moon passes above or below Earth\u2019s shadow cone.`;
+          if (skySvg) skySvg.innerHTML = `<circle cx="60" cy="30" r="20" fill="var(--moon-lit)" />`;
+        }
+      }
+    }
+
+    /* =======================================================================
+       6. LESSON 9: GRAVITATIONAL TIDE SIMULATOR
+       ======================================================================= */
+    function setTidePreset(angle) {
+      appState.tideAngle = angle;
+      const slider = document.getElementById(`slider-tide-angle`);
+      if (slider) slider.value = angle;
+      updateTideSim();
+      saveAppState();
+    }
+
+    function updateTideSim() {
+      const aSlider = document.getElementById(`slider-tide-angle`);
+      const hSlider = document.getElementById(`slider-tide-hour`);
+      if (aSlider) appState.tideAngle = Number(aSlider.value);
+      if (hSlider) appState.tideHour = Number(hSlider.value);
+
+      const deg = appState.tideAngle;
+      const rad = (deg * Math.PI) / 180;
+      const hr = appState.tideHour;
+
+      const lblA = document.getElementById(`val-tide-angle`);
+      const lblH = document.getElementById(`val-tide-hour`);
+      let phaseTag = ``;
+      if (deg <= 25 || deg >= 335) phaseTag = `Full Moon (0\u00B0 / 360\u00B0)`;
+      else if (deg >= 65 && deg <= 115) phaseTag = `1st Quarter (90\u00B0)`;
+      else if (deg >= 155 && deg <= 205) phaseTag = `New Moon (180\u00B0)`;
+      else if (deg >= 245 && deg <= 295) phaseTag = `3rd Quarter (270\u00B0)`;
+      else phaseTag = `Intermediate (${deg}\u00B0)`;
+
+      if (lblA) lblA.textContent = `${deg}\u00B0 (${phaseTag})`;
+
+      const mx = 245 + 108 * Math.cos(rad);
+      const my = 140 - 108 * Math.sin(rad);
+      const moonG = document.getElementById(`tide-moon-group`);
+      const bulgeG = document.getElementById(`tide-lunar-bulge-group`);
+      const obsG = document.getElementById(`tide-observer-group`);
+
+      if (moonG) moonG.setAttribute(`transform`, `translate(${mx.toFixed(1)}, ${my.toFixed(1)})`);
+      if (bulgeG) bulgeG.setAttribute(`transform`, `translate(245, 140) rotate(${(-deg).toFixed(1)})`);
+      const obsRot = -(hr / 24) * 360;
+      if (obsG) obsG.setAttribute(`transform`, `translate(245, 140) rotate(${obsRot.toFixed(1)})`);
+
+      // Compute Spring vs Neap intensity: cos^2(rad) -> 1 at 0/180 (Spring), 0 at 90/270 (Neap)
+      const alignment = Math.abs(Math.cos(rad));
+      const rangeMeters = (1.1 + 1.9 * alignment).toFixed(1);
+      const isSpring = alignment > 0.72;
+      const isNeap = alignment < 0.35;
+
+      const rTitle = document.getElementById(`tide-regime-title`);
+      const rDesc = document.getElementById(`tide-regime-desc`);
+      if (isSpring) {
+        if (rTitle) rTitle.textContent = `Spring Tide (น้ำเกิด \u2014 Range ~${rangeMeters} m)`;
+        if (rDesc) rDesc.textContent = `Sun, Earth, and Moon are nearly aligned. Lunar (~68%) and solar (~32%) tidal bulges reinforce each other, creating maximum high tides and minimum low tides.`;
+      } else if (isNeap) {
+        if (rTitle) rTitle.textContent = `Neap Tide (น้ำตาย \u2014 Range ~${rangeMeters} m)`;
+        if (rDesc) rDesc.textContent = `Moon and Sun pull at nearly 90\u00B0 right angles. Their tidal bulges partially cancel out, resulting in gentler high tides and milder low tides.`;
+      } else {
+        if (rTitle) rTitle.textContent = `Transitional Tide (Range ~${rangeMeters} m)`;
+        if (rDesc) rDesc.textContent = `Between Spring and Neap alignment: tidal amplitude increases toward 0\u00B0/180\u00B0 and decreases toward 90\u00B0/270\u00B0.`;
+      }
+
+      // Coastal height at current hour: 2 cycles per 24h relative to Moon angle
+      const obsAngleRad = (hr / 24) * 2 * Math.PI;
+      const tideHeight = 1.5 + (0.68 * Math.cos(2 * (obsAngleRad - rad)) + 0.32 * Math.cos(2 * obsAngleRad)) * 1.1;
+      const tideState = tideHeight > 1.7 ? `High Tide` : (tideHeight < 1.3 ? `Low Tide` : `Mid Tide`);
+      const hh = String(Math.floor(hr)).padStart(2, `0`);
+      const mm = hr % 1 === 0 ? `00` : `30`;
+      if (lblH) lblH.textContent = `${hh}:${mm} (${tideState}: ${tideHeight.toFixed(2)} m)`;
+
+      // Render 24h Tide Curve SVG
+      const curveSvg = document.getElementById(`svg-tide-curve`);
+      if (curveSvg) {
+        let pts = [];
+        for (let t = 0; t <= 24; t += 0.5) {
+          const x = 20 + (t / 24) * 420;
+          const th = (t / 24) * 2 * Math.PI;
+          const hVal = 0.68 * Math.cos(2 * (th - rad)) + 0.32 * Math.cos(2 * th);
+          const y = 36 - hVal * 22;
+          pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+        }
+        const curX = 20 + (hr / 24) * 420;
+        const curHVal = 0.68 * Math.cos(2 * (obsAngleRad - rad)) + 0.32 * Math.cos(2 * obsAngleRad);
+        const curY = 36 - curHVal * 22;
+        curveSvg.innerHTML = `
+          <line x1="20" y1="36" x2="440" y2="36" stroke="var(--space-muted)" stroke-width="0.7" stroke-dasharray="3 3" opacity="0.5" />
+          <polyline fill="none" stroke="var(--tide-water)" stroke-width="2.2" points="${pts.join(` `)}" />
+          <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="4.5" fill="var(--highlight-marker)" stroke="var(--space-ink)" stroke-width="1" />
+          <text x="20" y="66" fill="var(--space-muted)" font-size="9" font-family="var(--font-label)">00:00</text>
+          <text x="230" y="66" text-anchor="middle" fill="var(--space-muted)" font-size="9" font-family="var(--font-label)">12:00 (24h Coastal Tide Height Curve)</text>
+          <text x="440" y="66" text-anchor="end" fill="var(--space-muted)" font-size="9" font-family="var(--font-label)">24:00</text>
+        `;
+      }
+    }
+
+    /* =======================================================================
+       7. LESSON 10: SOLAR SYSTEM CLASSIFICATION SORTING LAB
+       ======================================================================= */
+    const SORT_SPECIMENS = [
+      { id: `s1`, name: `Mercury (ดาวพุธ)`, category: `terrestrial`, categoryLabel: `Terrestrial Planet`, clue: `Closest planet to the Sun (0.39 AU). Small, dense, cratered rocky crust, metallic core, zero moons.` },
+      { id: `s2`, name: `Mars (ดาวอังคาร)`, category: `terrestrial`, categoryLabel: `Terrestrial Planet`, clue: `Orbits at 1.52 AU with a thin CO\u2082 atmosphere, iron-oxide red surface, polar ice caps, and 2 small moons.` },
+      { id: `s3`, name: `Jupiter (ดาวพฤหัสบดี)`, category: `gas`, categoryLabel: `Gas Giant`, clue: `Largest planet (11.2\u00D7 Earth diameter), composed mainly of hydrogen and helium gas, famous for its Great Red Spot.` },
+      { id: `s4`, name: `Saturn (ดาวเสาร์)`, category: `gas`, categoryLabel: `Gas Giant`, clue: `Second-largest planet at 9.58 AU, made mostly of H\u2082/He gas with bright icy rings and density lower than water.` },
+      { id: `s5`, name: `Uranus (ดาวยูเรนัส)`, category: `ice`, categoryLabel: `Ice Giant`, clue: `Orbits at 19.2 AU tilted 98\u00B0 on its side; interior dominated by water, ammonia, and methane ices.` },
+      { id: `s6`, name: `Neptune (ดาวเนปจูน)`, category: `ice`, categoryLabel: `Ice Giant`, clue: `Outermost major planet (30.05 AU); deep-blue methane clouds, extreme winds, and mantle of supercritical ices.` },
+      { id: `s7`, name: `Pluto (ดาวพลูโต)`, category: `dwarf`, categoryLabel: `Dwarf Planet`, clue: `Orbits the Sun in the Kuiper Belt (39.5 AU) and is round, but shares its orbital path with many other icy bodies.` },
+      { id: `s8`, name: `Ceres (เซเรส)`, category: `dwarf`, categoryLabel: `Dwarf Planet`, clue: `Round body at 2.77 AU inside the Asteroid Belt; massive enough to be spherical, but has not cleared the belt.` },
+      { id: `s9`, name: `Vesta (เวสตา)`, category: `small`, categoryLabel: `Small Body`, clue: `Irregularly shaped rocky world orbiting in the Asteroid Belt between Mars and Jupiter.` },
+      { id: `s10`, name: `Halley\u2019s Comet (ดาวหางฮัลเลย์)`, category: `small`, categoryLabel: `Small Body`, clue: `Icy body on an elongated orbit that grows a glowing coma and twin tails pointing away from the Sun near perihelion.` },
+      { id: `s11`, name: `Perseid Streak (ดาวตกเพอร์ซิอิด)`, category: `small`, categoryLabel: `Small Body`, clue: `A grain of cometary debris burning brightly as a meteor while plunging through Earth\u2019s upper atmosphere.` },
+      { id: `s12`, name: `Hoba Specimen (อุกกาบาตโฮบา)`, category: `small`, categoryLabel: `Small Body`, clue: `A 60-ton iron-nickel rock that survived atmospheric entry and rests on Earth\u2019s surface as a meteorite.` }
+    ];
+
+    function renderSortCard() {
+      const item = SORT_SPECIMENS[appState.sortIdx];
+      if (!item) return;
+      const idxEl = document.getElementById(`sort-card-index`);
+      const nameEl = document.getElementById(`sort-obj-name`);
+      const clueEl = document.getElementById(`sort-obj-clue`);
+      const fbEl = document.getElementById(`sort-feedback`);
+      const scoreEl = document.getElementById(`sort-score-text`);
+      const badgeEl = document.getElementById(`sort-progress-badge`);
+
+      if (idxEl) idxEl.textContent = `Specimen ${appState.sortIdx + 1} of ${SORT_SPECIMENS.length}`;
+      if (nameEl) nameEl.textContent = item.name;
+      if (clueEl) clueEl.textContent = item.clue;
+
+      const sortedCount = Object.keys(appState.sortedStatus).filter(function(k) { return appState.sortedStatus[k] === true; }).length;
+      if (scoreEl) scoreEl.textContent = `Mastered: ${sortedCount}`;
+      if (badgeEl) badgeEl.textContent = `${sortedCount} / 12 Objects Sorted`;
+
+      if (fbEl) {
+        if (appState.sortedStatus[item.id] === true) {
+          fbEl.className = `feedback-banner is-correct`;
+          fbEl.textContent = `Classified correctly as ${item.categoryLabel}! Advance to the next specimen.`;
+        } else {
+          fbEl.className = `feedback-banner is-neutral`;
+          fbEl.textContent = `Select the correct classification category on the right based on the specimen\u2019s properties.`;
+        }
+      }
+
+      const listEl = document.getElementById(`sort-checklist`);
+      if (listEl) {
+        listEl.innerHTML = SORT_SPECIMENS.map(function(sp, i) {
+          const done = appState.sortedStatus[sp.id] === true;
+          const shortName = sp.name.split(` (`)[0];
+          return `<button type="button" class="sorted-chip ${done ? `is-done` : ``}" onclick="jumpSortCard(${i})">${done ? `\u2713 ` : ``}${shortName}</button>`;
+        }).join(``);
+      }
+    }
+
+    function classifyCurrentObject(catKey) {
+      const item = SORT_SPECIMENS[appState.sortIdx];
+      if (!item) return;
+      const fbEl = document.getElementById(`sort-feedback`);
+      if (catKey === item.category) {
+        appState.sortedStatus[item.id] = true;
+        if (fbEl) {
+          fbEl.className = `feedback-banner is-correct`;
+          fbEl.textContent = `Correct! ${item.name} belongs to ${item.categoryLabel}.`;
+        }
+      } else {
+        if (fbEl) {
+          fbEl.className = `feedback-banner is-wrong`;
+          fbEl.textContent = `Not quite\u2014check the composition, size, and orbital rule in the clue for ${item.name}.`;
+        }
+      }
+      renderSortCard();
+      saveAppState();
+    }
+
+    function nextSortCard() {
+      appState.sortIdx = (appState.sortIdx + 1) % SORT_SPECIMENS.length;
+      renderSortCard();
+    }
+
+    function prevSortCard() {
+      appState.sortIdx = (appState.sortIdx - 1 + SORT_SPECIMENS.length) % SORT_SPECIMENS.length;
+      renderSortCard();
+    }
+
+    function jumpSortCard(idx) {
+      appState.sortIdx = idx;
+      renderSortCard();
+    }
+
+    /* =======================================================================
+       8. CUMULATIVE BILINGUAL MASTERY QUIZ (10 QUESTIONS)
+       ======================================================================= */
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`, lesson: `Lesson 06`,
+        prompt: `Why do we always see the same side (near side) of the Moon from Earth?`,
+        options: [
+          `The Moon does not rotate on its axis at all.`,
+          `The Moon\u2019s rotation period (27.3 days) equals its orbital period (27.3 days).`,
+          `Earth\u2019s magnetic field locks the Moon\u2019s oceans in place.`
+        ],
+        correct: 1,
+        explain: `Synchronous rotation (1:1 tidal lock) means one full spin takes 27.3 days—identical to one orbit around Earth.`
+      },
+      {
+        id: `q2`, lesson: `Lesson 06`,
+        prompt: `What are the dark flat plains on the Moon called “Maria” (มาเรีย) actually made of?`,
+        options: [
+          `Frozen liquid water oceans`,
+          `Cooled dark volcanic basalt lava that filled ancient impact basins`,
+          `Shadows cast by mountains on the far side`
+        ],
+        correct: 1,
+        explain: `Maria are solidified basaltic lava plains (~3.0\u20133.8 billion years old), darker and smoother than the bright highlands.`
+      },
+      {
+        id: `q3`, lesson: `Lesson 07`,
+        prompt: `What directly causes the Moon to show changing phases (ข้างขึ้น\u2013ข้างแรม)?`,
+        options: [
+          `Earth\u2019s shadow falling across different parts of the Moon each night`,
+          `Our changing viewing angle of the Moon\u2019s sunlit 50% hemisphere as it orbits Earth`,
+          `Clouds in Earth\u2019s atmosphere blocking part of the Moon`
+        ],
+        correct: 1,
+        explain: `Half of the Moon is always sunlit; phases depend on how much of that lit half faces Earth from our vantage point.`
+      },
+      {
+        id: `q4`, lesson: `Lesson 07`,
+        prompt: `In the Thai lunar calendar, what does “Khang Khuen” (ข้างขึ้น / Waxing) mean?`,
+        options: [
+          `The Moon\u2019s lit portion is growing larger from New Moon toward Full Moon.`,
+          `The Moon\u2019s lit portion is shrinking toward New Moon.`,
+          `A Lunar Eclipse is occurring.`
+        ],
+        correct: 0,
+        explain: `Khang Khuen (Waxing) runs from ขึ้น 1 ค่ำ to ขึ้น 15 ค่ำ (Full Moon), while Khang Raem (Waning) shrinks back to New Moon.`
+      },
+      {
+        id: `q5`, lesson: `Lesson 08`,
+        prompt: `Which alignment and shadow cone produce a Total Solar Eclipse (สุริยุปราคาเต็มดวง)?`,
+        options: [
+          `Sun\u2013Earth\u2013Moon during Full Moon, inside Earth\u2019s penumbra`,
+          `Sun\u2013Moon\u2013Earth during New Moon, inside the Moon\u2019s umbra`,
+          `Sun\u2013Moon\u2013Earth during New Moon, inside the Moon\u2019s antumbra`
+        ],
+        correct: 1,
+        explain: `A Total Solar Eclipse occurs at New Moon (S\u2013M\u2013E) when an observer stands inside the Moon\u2019s dark umbra.`
+      },
+      {
+        id: `q6`, lesson: `Lesson 08`,
+        prompt: `When the Moon is near apogee (farthest from Earth) during a central solar eclipse, what do observers in the antumbra see?`,
+        options: [
+          `An Annular Solar Eclipse (สุริยุปราคาวงแหวน — “ring of fire”)`,
+          `A Total Lunar Eclipse`,
+          `No change in the Sun\u2019s appearance`
+        ],
+        correct: 0,
+        explain: `Near apogee, the Moon\u2019s apparent size is slightly smaller than the Sun\u2019s, leaving a bright ring of sunlight visible.`
+      },
+      {
+        id: `q7`, lesson: `Lesson 09`,
+        prompt: `Why does the Moon glow copper-red during a Total Lunar Eclipse?`,
+        options: [
+          `Lava erupts across the lunar maria during Full Moon.`,
+          `Earth\u2019s atmosphere scatters blue light and refracts red sunlight into Earth\u2019s umbra.`,
+          `Sunlight bounces off Mars before hitting the Moon.`
+        ],
+        correct: 1,
+        explain: `Atmospheric refraction bends long-wavelength red light around Earth into the umbra, creating the copper-red Moon.`
+      },
+      {
+        id: `q8`, lesson: `Lesson 09`,
+        prompt: `During which Moon phases do extreme Spring Tides (น้ำเกิด) occur?`,
+        options: [
+          `First Quarter and Third Quarter only`,
+          `New Moon and Full Moon`,
+          `Only during the month of April`
+        ],
+        correct: 1,
+        explain: `At New Moon (180\u00B0) and Full Moon (0\u00B0), Sun and Moon align so their tidal bulges add constructively.`
+      },
+      {
+        id: `q9`, lesson: `Lesson 10`,
+        prompt: `Why is Pluto classified as a Dwarf Planet (ดาวเคราะห์แคระ) rather than one of the 8 major planets?`,
+        options: [
+          `It is not round.`,
+          `It does not orbit the Sun.`,
+          `It has not cleared other icy debris from its orbital neighborhood.`
+        ],
+        correct: 2,
+        explain: `Pluto satisfies the first two IAU rules (orbits the Sun and is round), but fails rule #3 because it shares the Kuiper Belt.`
+      },
+      {
+        id: `q10`, lesson: `Lesson 10`,
+        prompt: `A piece of space rock produces a glowing streak in Earth\u2019s atmosphere and then lands on the ground. What are those two stages called?`,
+        options: [
+          `First a meteor (ดาวตก), then a meteorite (อุกกาบาต)`,
+          `First a comet (ดาวหาง), then an asteroid (ดาวเคราะห์น้อย)`,
+          `First a meteorite, then a meteoroid`
+        ],
+        correct: 0,
+        explain: `In space = meteoroid; glowing in the atmosphere = meteor; surviving rock on Earth\u2019s surface = meteorite.`
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+      container.innerHTML = QUIZ_QUESTIONS.map(function(q, idx) {
+        const chosen = appState.quizAnswers[q.id];
+        const answered = chosen !== undefined;
+        const optsHtml = q.options.map(function(optText, optIdx) {
+          let cls = `quiz-opt-btn`;
+          if (answered) {
+            if (optIdx === q.correct) cls += ` is-selected-correct`;
+            else if (optIdx === chosen) cls += ` is-selected-wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${optIdx})">${optText}</button>`;
+        }).join(``);
+
+        return `
+          <div class="quiz-card">
+            <span class="vocab-section-title">${q.lesson} &middot; Question ${idx + 1} of 10</span>
+            <p style="font-weight: 700; margin: 0;">${q.prompt}</p>
+            <div class="quiz-options">${optsHtml}</div>
+            <div class="quiz-explain ${answered ? `is-visible` : ``}">
+              <strong>${chosen === q.correct ? `Correct:` : `Review:`}</strong> ${q.explain}
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    /* =======================================================================
+       9. INITIALIZATION ON LOAD
+       ======================================================================= */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            Object.assign(appState, saved);
+          }
+        } catch (e) {
+          /* ignore */
+        }
+      }
+
+      applyGlobalToggles();
+
+      const s6 = document.getElementById(`slider-l6-angle`);
+      if (s6) s6.value = appState.l6Angle;
+      setLesson6Mode(appState.l6Mode);
+      renderLesson6();
+
+      const s7 = document.getElementById(`slider-l7-day`);
+      if (s7) s7.value = Math.round(appState.l7Day * 10);
+      renderLesson7();
+
+      const sed = document.getElementById(`slider-ec-dist`);
+      const set = document.getElementById(`slider-ec-tilt`);
+      if (sed) sed.value = appState.ecDist;
+      if (set) set.value = appState.ecTilt;
+      setEclipseMode(appState.eclipseMode);
+
+      const sta = document.getElementById(`slider-tide-angle`);
+      const sth = document.getElementById(`slider-tide-hour`);
+      if (sta) sta.value = appState.tideAngle;
+      if (sth) sth.value = appState.tideHour;
+      updateTideSim();
+
+      renderSortCard();
+      renderQuiz();
+      updateMasterySummary();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
